@@ -208,3 +208,8 @@ body.app-screen-mode #toast{z-index:1100}
   bottom:calc(var(--mobile-footer-height,160px) + 24px + env(safe-area-inset-bottom,0px) + 12px);
  }
 }
+
+/* v1.0.7: place the complete five-button navigation 24px above the viewport edge. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ #app>footer:not(.home-footer){bottom:24px}
+}
