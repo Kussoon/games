@@ -181,3 +181,30 @@ body.app-screen-mode #toast{z-index:1100}
  body.app-screen-mode .panel-home,body.app-screen-mode .order-layout,
  body.app-screen-mode .screen,body.app-screen-mode .center-screen{flex:0 0 auto}
 }
+
+/* v1.0.6: fullscreen is a desktop control; phone navigation floats above the bottom edge. */
+#app [data-action="fullscreen"]{display:none}
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ #app [data-action="fullscreen"]{display:inline-block}
+ body.app-screen-mode #app [data-action="fullscreen"]{display:none}
+}
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ #app{--mobile-controls-gap:calc(24px + env(safe-area-inset-bottom,0px))}
+ html:has(#app.has-fixed-footer){
+  scroll-padding-bottom:calc(var(--mobile-footer-height,160px) + 24px + env(safe-area-inset-bottom,0px) + 16px);
+ }
+ #app.has-fixed-footer{
+  padding-bottom:calc(var(--mobile-footer-height,160px) + var(--mobile-controls-gap) + 16px);
+  scroll-padding-bottom:calc(var(--mobile-footer-height,160px) + var(--mobile-controls-gap) + 16px);
+ }
+ #app>footer:not(.home-footer){
+  position:fixed;left:max(8px,env(safe-area-inset-left,0px));
+  right:max(8px,env(safe-area-inset-right,0px));bottom:var(--mobile-controls-gap);
+  z-index:15;padding-bottom:0;border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;box-shadow:0 3px 16px #302c2533;background:#faf9f5;
+ }
+ #app>footer:not(.home-footer) button{overflow-wrap:anywhere;min-width:0}
+ body:has(#app.has-fixed-footer) #toast{
+  bottom:calc(var(--mobile-footer-height,160px) + 24px + env(safe-area-inset-bottom,0px) + 12px);
+ }
+}
