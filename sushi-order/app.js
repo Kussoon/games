@@ -12,44 +12,62 @@ document.querySelector('#modal').addEventListener('click',e=>{
  if(button.dataset.textSize){textSize=button.dataset.textSize;document.documentElement.dataset.textSize=textSize;try{localStorage.setItem('sushi-text-size',textSize)}catch{}
  document.querySelectorAll('[data-text-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.textSize===textSize)));}
 });
-let fullscreenBusy=false,fullscreenScrollY=0;
+const appScreen=document.querySelector('#app-screen');
+const fullscreenReturn=document.querySelector('#fullscreen-return');
+let fullscreenBusy=false,fullscreenScrollY=0,hadNativeFullscreen=false;
 function nativeFullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement}
-function isAppFullscreen(){return document.body.classList.contains('app-screen-mode')||Boolean(nativeFullscreenElement())}
+function isAppFullscreen(){return document.body.classList.contains('app-screen-mode')}
 function syncFullscreenButton(){
- const button=document.querySelector('[data-action="fullscreen"]');if(!button)return;
- button.textContent=isAppFullscreen()?'戻る':'全画面';
- button.setAttribute('aria-pressed',String(isAppFullscreen()));
- if(language==='bilingual')applyBilingual(button);
+ const on=isAppFullscreen(),native=nativeFullscreenElement()===appScreen;
+ document.documentElement.classList.toggle('app-screen-native',native);
+ appScreen.dataset.fullscreenMode=on?(native?'native':'viewport'):'off';
+ fullscreenReturn.hidden=!on;
+ fullscreenReturn.textContent='戻る';
+ if(language==='bilingual')applyBilingual(fullscreenReturn);
+ const button=document.querySelector('[data-action="fullscreen"]');
+ if(button){button.textContent='全画面';button.setAttribute('aria-pressed',String(on));if(language==='bilingual')applyBilingual(button);}
 }
 function leaveAppFullscreen(){
- if(document.body.classList.contains('app-screen-mode')){
-  document.body.classList.remove('app-screen-mode');
-  document.documentElement.classList.remove('app-screen-root');
-  window.requestAnimationFrame(()=>window.scrollTo(0,fullscreenScrollY));
- }
+ const wasOn=isAppFullscreen();
+ document.body.classList.remove('app-screen-mode');
+ document.documentElement.classList.remove('app-screen-root','app-screen-native');
+ hadNativeFullscreen=false;
  syncFullscreenButton();
+ if(wasOn)window.requestAnimationFrame(()=>{
+  document.querySelector('[data-action="fullscreen"]')?.focus({preventScroll:true});
+  window.scrollTo(0,fullscreenScrollY);
+ });
 }
 async function toggleFullscreen(){
  if(fullscreenBusy)return;fullscreenBusy=true;
  try{
   if(isAppFullscreen()){
    const exit=document.exitFullscreen||document.webkitExitFullscreen;
-   if(nativeFullscreenElement()&&exit){try{await exit.call(document)}catch{}}
+   if(nativeFullscreenElement()===appScreen&&exit){
+    try{await exit.call(document)}catch{return} // Keep a usable return control if exit fails.
+   }
    leaveAppFullscreen();return;
   }
   fullscreenScrollY=window.scrollY;
   document.body.classList.add('app-screen-mode');
   document.documentElement.classList.add('app-screen-root');
   syncFullscreenButton();
-  const element=document.documentElement,request=element.requestFullscreen||element.webkitRequestFullscreen;
-  if(request&&document.fullscreenEnabled!==false){
-   try{await request.call(element)}catch{/* Keep the viewport layout when native fullscreen is unavailable. */}
+  // A persistent content frame, like the map frame; dialogs and toast stay inside it.
+  const request=appScreen.requestFullscreen||appScreen.webkitRequestFullscreen;
+  if(request){
+   try{await request.call(appScreen)}catch{/* Keep the viewport fallback. */}
   }
+  hadNativeFullscreen=nativeFullscreenElement()===appScreen;
+  syncFullscreenButton();
+  if(!hadNativeFullscreen)window.scrollTo(0,0);
+  fullscreenReturn.focus({preventScroll:true});
  }finally{fullscreenBusy=false}
 }
+fullscreenReturn.addEventListener('click',toggleFullscreen);
 for(const event of ['fullscreenchange','webkitfullscreenchange']){
  document.addEventListener(event,()=>{
-  if(!nativeFullscreenElement())leaveAppFullscreen();else syncFullscreenButton();
+  if(nativeFullscreenElement()===appScreen){hadNativeFullscreen=true;syncFullscreenButton();}
+  else if(hadNativeFullscreen)leaveAppFullscreen();
  });
 }
 document.addEventListener('keydown',event=>{
@@ -58,7 +76,7 @@ document.addEventListener('keydown',event=>{
 const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));let saved;try{saved=JSON.parse(localStorage.getItem('sushi-practice-v01')||'null')}catch{}let history=saved?.history||[],cart=saved?.cart||[],closed=saved?.closed||false;let screen='home',category='にぎり①',group=0,selected=cart[0]?.id,people=4,toastTimer;
 const app=document.querySelector('#app');const money=n=>n.toLocaleString('ja-JP')+'円';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const count=()=>cart.reduce((n,r)=>n+r.qty,0);const sum=rows=>rows.reduce((n,r)=>n+byId[r.id].price*r.qty,0);function save(){try{localStorage.setItem('sushi-practice-v01',JSON.stringify({history,cart,closed}))}catch{}}
 function notify(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2200)}
-function header(){return `<header><div><h1>おすし注文タッチパネル(バイリンガル対応版) <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.4</span></h1><small>イラストをタッチして、注文を体験しましょう</small></div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">やり直す</button><span class="table-no">24番テーブル</span></div></header>`}
+function header(){return `<header><div><h1>おすし注文タッチパネル(バイリンガル対応版) <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.5</span></h1><small>イラストをタッチして、注文を体験しましょう</small></div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">やり直す</button><span class="table-no">24番テーブル</span></div></header>`}
 function footer(){if(screen==='home')return `<footer class="home-footer"><div class="language-label"><span>Language</span><button data-language="ja" aria-pressed="${language==='ja'}">日本語</button><button data-language="bilingual" aria-pressed="${language==='bilingual'}">バイリンガル<small>English & 日本語</small></button></div><button data-action="phone-info" class="phone-order">▣ スマホで注文<small>タッチパネルで練習できます</small></button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">→ 注文履歴・お会計へ</button></footer>`;return `<footer><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button></footer>`}
 function pageSequence(){return categories.flatMap(c=>GROUPS.map((g,index)=>({...g,index})).filter(g=>g.category===c))}
 function visibleGroups(){if(category==='軍艦・巻物')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category==='軍艦・巻物'||g.label==='気まぐれ入荷');if(category==='シャリハーフ・一貫')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category==='にぎり①');if(category==='人気の定番ランキング')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>['自慢のサーモン③','まぐろ①','えび①'].includes(g.label));return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category===category)}
@@ -87,6 +105,6 @@ if(screen==='thanks')content=`<section class="center-screen"><div class="plates"
 if(screen==='history')content=`<section class="screen"><h2>ご注文履歴</h2><div class="history-layout"><div><table><thead><tr><th>商品名</th><th>数量</th><th>単価</th><th>金額</th><th>状態</th></tr></thead><tbody>${history.map(r=>`<tr><td>${esc(byId[r.id].name)}</td><td>${r.qty}</td><td>${money(byId[r.id].price)}</td><td>${money(byId[r.id].price*r.qty)}</td><td>○</td></tr>`).join('')||'<tr><td colspan="5">まだ注文がありません。</td></tr>'}</tbody></table><p class="muted">このアプリでは、注文した商品をすべて提供済みとして扱います。</p></div><aside><p>現在の合計金額（税込）</p><div class="amount">${money(sum(history))}</div><h3>割り勘計算</h3><div class="counter"><button class="round" data-action="people-minus" ${people<=1?'disabled':''}>−</button><b>${people}人</b><button class="round" data-action="people-plus">＋</button></div><p>お一人あたり</p><div class="amount">${money(Math.ceil(sum(history)/people))}</div><button class="primary" data-action="checkout" ${!history.length||closed?'disabled':''}>${closed?'お会計済み':'→ お会計へ'}</button></aside></div></section>`;
 if(screen==='checkout')content=`<section class="center-screen"><h2>お会計でよろしいでしょうか？<br>届いていない商品が無いか<br>ご確認いただけましたでしょうか？</h2><p>「はい」をタッチすると、以降のご注文はできません。</p><div class="amount">${money(sum(history))}</div><div><button class="primary" data-action="finish">はい</button><button class="secondary" data-action="history">いいえ</button></div></section>`;
 if(screen==='finished')content=`<section class="center-screen"><div class="plates">🍵</div><h2>ご利用ありがとうございました。</h2><p>お会計金額（税込）</p><div class="amount">${money(sum(history))}</div><p>注文体験が完了しました。</p><button class="primary" data-action="reset">もう一度あそぶ</button></section>`;
-app.innerHTML=header()+content+footer();if(language==='bilingual')applyBilingual(app);}
+app.innerHTML=header()+content+footer();if(language==='bilingual')applyBilingual(app);syncFullscreenButton();}
 function change(id,delta){let r=cart.find(r=>r.id===id);if(!r||closed)return;if(delta>0&&count()>=4)return notify('1回の注文は合計4皿までです');r.qty+=delta;if(r.qty<=0){cart=cart.filter(x=>x.id!==id);selected=cart[0]?.id}save();render()}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.language){language=b.dataset.language;try{localStorage.setItem('sushi-language',language)}catch{}render();return}if(b.dataset.category){category=b.dataset.category;const available=visibleGroups();const section=b.dataset.section;group=(section==='drinks'?available.find(g=>g.label==='コーヒー・ジュース'):section==='dessert'?available.find(g=>g.label==='デザート①'):available[0])?.index??available[0].index;screen='menu';render();if(['シャリハーフ・一貫','軍艦・巻物','人気の定番ランキング'].includes(category))notify('このカテゴリーは収録済みの商品のみ表示しています');return}if(b.dataset.group){group=+b.dataset.group;render();return}if(b.dataset.add){if(count()>=4)return notify('1回の注文は合計4皿までです');const id=b.dataset.add;let r=cart.find(x=>x.id===id);if(r)r.qty++;else cart.push({id,qty:1});selected=id;save();render();notify('選択中の商品に追加しました');return}if(b.dataset.select){selected=b.dataset.select;render();return}if(b.dataset.change){change(b.dataset.id||selected,+b.dataset.change);return}const a=b.dataset.action;if(a==='phone-info'){notify('この画面から商品を選んで注文の練習ができます');return}if(a==='call'){document.querySelector('#modal').innerHTML='<h2>店員呼出</h2><p>店員を呼び出しました。少々お待ちください。</p><p class="muted">擬似アプリ内の演出です。</p><button class="primary" onclick="this.closest(\'dialog\').close()">閉じる</button>';if(language==='bilingual')applyBilingual(document.querySelector('#modal'));document.querySelector('#modal').showModal();return}if(a==='display-settings'){openDisplaySettings();return}if(a==='fullscreen'){toggleFullscreen();return}if(a==='reset'){document.querySelector('#modal').innerHTML='<h2>最初から始めますか？</h2><p>注文履歴と選択中の商品を消去します。</p><button class="primary" id="reset-confirm">やり直す</button><button class="secondary" onclick="this.closest(\'dialog\').close()">戻る</button>';if(language==='bilingual')applyBilingual(document.querySelector('#modal'));document.querySelector('#modal').showModal();document.querySelector('#reset-confirm').onclick=()=>{history=[];cart=[];closed=false;selected=null;screen='home';save();document.querySelector('#modal').close();render()};return}if(a==='order'){if(!cart.length||closed)return;history.push(...cart.map(r=>({...r})));cart=[];selected=null;save();screen='thanks'}else if(a==='finish'){closed=true;save();screen='finished'}else if(a==='prev'||a==='next'){const pages=pageSequence(),i=pages.findIndex(g=>g.index===group);const target=pages[(i+(a==='next'?1:-1)+pages.length)%pages.length];group=target.index;category=target.category}else if(a==='people-minus'){people=Math.max(1,people-1)}else if(a==='people-plus'){people++}else if(['home','menu','history','confirm','checkout'].includes(a))screen=a;render();});render();
