@@ -224,3 +224,9 @@ body.app-screen-mode #toast{z-index:1100}
 .basket .order-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}
 .basket .order-navigation button:nth-child(-n+3){grid-column:span 2}
 .basket .order-navigation button:nth-child(n+4){grid-column:span 3}
+
+/* v1.0.10: match the two-row navigation layout on confirmation screens. */
+#app>footer:not(.home-footer){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+#app>footer:not(.home-footer) button:nth-child(-n+3){grid-column:span 2}
+#app>footer:not(.home-footer) button:nth-child(n+4){grid-column:span 3}
+#app>footer:not(.home-footer) button{min-width:0;overflow-wrap:anywhere}
