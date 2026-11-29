@@ -12,25 +12,53 @@ document.querySelector('#modal').addEventListener('click',e=>{
  if(button.dataset.textSize){textSize=button.dataset.textSize;document.documentElement.dataset.textSize=textSize;try{localStorage.setItem('sushi-text-size',textSize)}catch{}
  document.querySelectorAll('[data-text-size]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.textSize===textSize)));}
 });
-function fullscreenHelp(){
- const modal=document.querySelector('#modal');
- const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- modal.innerHTML=standalone?'<h2>アプリ表示中</h2><p>ホーム画面から、ブラウザの操作バーを表示せずに開いています。</p>':'<h2>全画面表示について</h2><p>iPhoneのSafariでは、ホーム画面から開くとブラウザの操作バーを表示せずに使えます。</p><ol><li>Safariのメニューから「共有」を開きます。</li><li>「ホーム画面に追加」を選びます。</li><li>「ウェブアプリとして開く」がある場合はオンにして追加します。</li><li>追加したアイコンから開いてください。</li></ol><p class="muted">端末のステータスバーなどは残る場合があります。</p>';
- modal.innerHTML+='<button class="primary" data-close-dialog>閉じる</button>';
- if(language==='bilingual')applyBilingual(modal);modal.showModal();
+let fullscreenBusy=false,fullscreenScrollY=0;
+function nativeFullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement}
+function isAppFullscreen(){return document.body.classList.contains('app-screen-mode')||Boolean(nativeFullscreenElement())}
+function syncFullscreenButton(){
+ const button=document.querySelector('[data-action="fullscreen"]');if(!button)return;
+ button.textContent=isAppFullscreen()?'戻る':'全画面';
+ button.setAttribute('aria-pressed',String(isAppFullscreen()));
+ if(language==='bilingual')applyBilingual(button);
+}
+function leaveAppFullscreen(){
+ if(document.body.classList.contains('app-screen-mode')){
+  document.body.classList.remove('app-screen-mode');
+  document.documentElement.classList.remove('app-screen-root');
+  window.requestAnimationFrame(()=>window.scrollTo(0,fullscreenScrollY));
+ }
+ syncFullscreenButton();
 }
 async function toggleFullscreen(){
+ if(fullscreenBusy)return;fullscreenBusy=true;
  try{
-  if(document.fullscreenElement||document.webkitFullscreenElement){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document);return}
+  if(isAppFullscreen()){
+   const exit=document.exitFullscreen||document.webkitExitFullscreen;
+   if(nativeFullscreenElement()&&exit){try{await exit.call(document)}catch{}}
+   leaveAppFullscreen();return;
+  }
+  fullscreenScrollY=window.scrollY;
+  document.body.classList.add('app-screen-mode');
+  document.documentElement.classList.add('app-screen-root');
+  syncFullscreenButton();
   const element=document.documentElement,request=element.requestFullscreen||element.webkitRequestFullscreen;
-  if(request&&document.fullscreenEnabled!==false){await request.call(element);return}
- }catch{}
- fullscreenHelp();
+  if(request&&document.fullscreenEnabled!==false){
+   try{await request.call(element)}catch{/* Keep the viewport layout when native fullscreen is unavailable. */}
+  }
+ }finally{fullscreenBusy=false}
 }
+for(const event of ['fullscreenchange','webkitfullscreenchange']){
+ document.addEventListener(event,()=>{
+  if(!nativeFullscreenElement())leaveAppFullscreen();else syncFullscreenButton();
+ });
+}
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&isAppFullscreen()&&!nativeFullscreenElement())leaveAppFullscreen();
+});
 const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));let saved;try{saved=JSON.parse(localStorage.getItem('sushi-practice-v01')||'null')}catch{}let history=saved?.history||[],cart=saved?.cart||[],closed=saved?.closed||false;let screen='home',category='にぎり①',group=0,selected=cart[0]?.id,people=4,toastTimer;
 const app=document.querySelector('#app');const money=n=>n.toLocaleString('ja-JP')+'円';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const count=()=>cart.reduce((n,r)=>n+r.qty,0);const sum=rows=>rows.reduce((n,r)=>n+byId[r.id].price*r.qty,0);function save(){try{localStorage.setItem('sushi-practice-v01',JSON.stringify({history,cart,closed}))}catch{}}
 function notify(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2200)}
-function header(){return `<header><div><h1>おすし注文タッチパネル(バイリンガル対応版) <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.3</span></h1><small>イラストをタッチして、注文を体験しましょう</small></div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen">全画面</button><button class="text-btn" data-action="reset">やり直す</button><span class="table-no">24番テーブル</span></div></header>`}
+function header(){return `<header><div><h1>おすし注文タッチパネル(バイリンガル対応版) <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.4</span></h1><small>イラストをタッチして、注文を体験しましょう</small></div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">やり直す</button><span class="table-no">24番テーブル</span></div></header>`}
 function footer(){if(screen==='home')return `<footer class="home-footer"><div class="language-label"><span>Language</span><button data-language="ja" aria-pressed="${language==='ja'}">日本語</button><button data-language="bilingual" aria-pressed="${language==='bilingual'}">バイリンガル<small>English & 日本語</small></button></div><button data-action="phone-info" class="phone-order">▣ スマホで注文<small>タッチパネルで練習できます</small></button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">→ 注文履歴・お会計へ</button></footer>`;return `<footer><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button></footer>`}
 function pageSequence(){return categories.flatMap(c=>GROUPS.map((g,index)=>({...g,index})).filter(g=>g.category===c))}
 function visibleGroups(){if(category==='軍艦・巻物')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category==='軍艦・巻物'||g.label==='気まぐれ入荷');if(category==='シャリハーフ・一貫')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category==='にぎり①');if(category==='人気の定番ランキング')return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>['自慢のサーモン③','まぐろ①','えび①'].includes(g.label));return GROUPS.map((g,i)=>({...g,index:i})).filter(g=>g.category===category)}

@@ -136,3 +136,24 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 
 .text-size-control{display:none}
 @media(max-width:759px),(pointer:coarse) and (max-height:600px){.text-size-control{display:inline-block}}
+
+/* v1.0.4: viewport fullscreen, also available without the Fullscreen API. */
+html.app-screen-root,body.app-screen-mode{overflow:hidden}
+body.app-screen-mode>.notice{display:none}
+body.app-screen-mode #app{
+ position:fixed;inset:0;z-index:1000;width:100%;max-width:none;
+ height:100vh;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;
+ padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
+ overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ background:#faf9f5;
+}
+body.app-screen-mode #app>header{
+ position:sticky;top:0;z-index:10;flex-shrink:0;
+ background:#faf9f5;padding-top:calc(12px + env(safe-area-inset-top,0px));
+}
+body.app-screen-mode #toast{z-index:1100}
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ body.app-screen-mode #app>*{flex-shrink:0}
+ body.app-screen-mode .panel-home,body.app-screen-mode .order-layout,
+ body.app-screen-mode .screen,body.app-screen-mode .center-screen{flex:0 0 auto}
+}
