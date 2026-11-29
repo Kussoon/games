@@ -219,3 +219,8 @@ body.app-screen-mode #toast{z-index:1100}
 .basket .order-navigation{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;flex:0 0 auto;width:100%;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:none;background:#faf9f5}
 .basket .order-navigation button{min-width:0;min-height:48px;padding:7px 3px;flex:none;border-radius:0;font-size:clamp(11px,2.6vw,15px);overflow-wrap:anywhere}
 .basket .order-navigation button+button{border-left:1px solid var(--line)}
+
+/* v1.0.9: three navigation buttons above two full-width action buttons. */
+.basket .order-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}
+.basket .order-navigation button:nth-child(-n+3){grid-column:span 2}
+.basket .order-navigation button:nth-child(n+4){grid-column:span 3}
