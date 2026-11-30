@@ -376,3 +376,6 @@ header .home-information .english-line{font-size:.8em}
  .notice.has-home-language .language-label>span{grid-column:1/-1;grid-row:1;text-align:center;align-self:end}
  .notice.has-home-language .language-label button{grid-row:2}
 }
+
+/* v1.0.34: align header controls to the right after removing the table label. */
+#app header .tools{margin-left:auto;justify-content:flex-end}
