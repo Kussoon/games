@@ -276,3 +276,8 @@ body.app-screen-mode #toast{z-index:1100}
  .entry-drinks{grid-area:3/2/4/3}
  .entry-ranking{grid-area:3/3/4/5}
 }
+
+/* v1.0.23: match the ranking label size to the other PC category labels. */
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ .panel-home .entry-ranking>span{font-size:clamp(12px,1.35vw,19px)}
+}
