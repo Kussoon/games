@@ -289,3 +289,10 @@ body.app-screen-mode #toast{z-index:1100}
 /* v1.0.25: preserve equal large Japanese campaign titles in bilingual mode. */
 .campaign-copy strong .bilingual-label>span[lang="ja"]{font-size:inherit}
 .campaign-copy strong .bilingual-label>.english-line{font-size:clamp(14px,1.5vw,21px);line-height:1.2;margin:4px 0 8px}
+
+/* v1.0.26: equal-height language buttons on phones, including wrapped labels. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ .home-footer .language-label{display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));align-items:stretch}
+ .home-footer .language-label>span{align-self:center}
+ .home-footer .language-label button{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
+}
