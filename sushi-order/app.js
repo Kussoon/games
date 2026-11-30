@@ -77,7 +77,12 @@ const byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));let saved;try{saved=JSO
 const app=document.querySelector('#app');const money=n=>n.toLocaleString('ja-JP')+'円';const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const count=()=>cart.reduce((n,r)=>n+r.qty,0);const sum=rows=>rows.reduce((n,r)=>n+byId[r.id].price*r.qty,0);function save(){try{localStorage.setItem('sushi-practice-v01',JSON.stringify({history,cart,closed}))}catch{}}
 // Reserve the actual control height, including bilingual and enlarged labels.
 const footerObserver=window.ResizeObserver?new ResizeObserver(updateFooterSpace):null;
+function bottomPageButton(){
+ return app.querySelector(':scope > footer button:last-child')||app.querySelector('.basket > .primary');
+}
 function updateFooterSpace(){
+ const bottomButton=bottomPageButton();
+ document.documentElement.style.setProperty('--page-bottom-button-height',bottomButton?Math.ceil(bottomButton.getBoundingClientRect().height)+'px':'56px');
  const footer=app.querySelector('footer:not(.home-footer)');
  app.classList.toggle('has-fixed-footer',Boolean(footer));
  document.documentElement.style.setProperty('--mobile-footer-height',footer?Math.ceil(footer.getBoundingClientRect().height)+'px':'0px');
@@ -87,10 +92,12 @@ function syncFooterSpace(){
  updateFooterSpace();
  const footer=app.querySelector('footer:not(.home-footer)');
  if(footer)footerObserver?.observe(footer);
+ const bottomButton=bottomPageButton();
+ if(bottomButton)footerObserver?.observe(bottomButton);
 }
 window.addEventListener('resize',updateFooterSpace);
 function notify(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2200)}
-function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.38</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">${screen==='home'?'全てクリア':'やり直す'}</button></div></header>`}
+function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.39</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">${screen==='home'?'全てクリア':'やり直す'}</button></div></header>`}
 function desktopMenuNavigation(){return `<nav class="desktop-order-navigation" aria-label="注文ページ移動"><button data-action="prev">〈 前へ</button><button data-action="home">⌂ TOPへ</button><button class="call" data-action="call">♧ 店員呼出</button><button data-action="next">次へ 〉</button></nav>`}
 function menuNavigation(){return `<footer class="order-navigation"><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
 function footer(){if(screen==='menu')return '';if(screen==='home')return `<footer class="home-footer"><div class="language-label"><span>Language</span><button data-language="ja" aria-pressed="${language==='ja'}">日本語${language==='bilingual'?'<small>Japanese</small>':''}</button><button data-language="bilingual" aria-pressed="${language==='bilingual'}">バイリンガル<small>Japanese & English</small></button></div><button data-action="phone-info" class="phone-order">▣ スマホで注文<small>タッチパネルで練習できます</small></button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">→ 注文履歴・お会計へ</button></footer>`;return `<footer><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
