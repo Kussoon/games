@@ -97,7 +97,7 @@ function syncFooterSpace(){
 }
 window.addEventListener('resize',updateFooterSpace);
 function notify(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2200)}
-function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.45</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">全てクリア</button></div></header>`}
+function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.46</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">全てクリア</button></div></header>`}
 function desktopMenuNavigation(){return `<nav class="desktop-order-navigation" aria-label="注文ページ移動"><button data-action="prev">〈 前へ</button><button data-action="home">⌂ TOPへ</button><button class="call" data-action="call">♧ 店員呼出</button><button data-action="next">次へ 〉</button></nav>`}
 function menuNavigation(){return `<footer class="order-navigation"><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
 function footer(){if(screen==='menu')return '';if(screen==='home')return `<footer class="home-footer"><div class="language-label"><span>Language</span><button data-language="ja" aria-pressed="${language==='ja'}">日本語${language==='bilingual'?'<small>Japanese</small>':''}</button><button data-language="bilingual" aria-pressed="${language==='bilingual'}">バイリンガル<small>Japanese & English</small></button></div><button data-action="phone-info" class="phone-order">▣ スマホで注文<small>タッチパネルで練習できます</small></button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">→ 注文履歴・お会計へ</button></footer>`;return `<footer><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
@@ -199,12 +199,42 @@ app.addEventListener('click',e=>{
 },true);
 
 const STAFF_CALL_MESSAGES=["店員は、珍しいネタを仕入れに遠くまで行っており、戻ってくるのは3カ月後です。","店員は、食い逃げ案件に対応しているため、しばらく戻ってくることができません。","店員は、店の商品を試食したあと、体調が悪くなり病院に運ばれました。","店員は、お客様を呼び込むためにチラシを配りに出ていったきり戻ってきていません。","店員は、皆様にサプライズ寿司をご提供するため、ここ一週間ほどキッチンにこもって出てきていません。","店員は、ブラックフライデー用のイカ墨をぶちまけてしまい、おそらくそれを全身に浴びたせいで、どこにいるか分かりません。","店員は、張り切りすぎて光速で働いているため、我々には残念ながら見えません。","店員は、ライバルの他社の店に客として潜入すると言って出て行って以来、もう1カ月帰ってきていません。","店員は休暇中です。本当に戻ってくるのかどうか、店長が心配しています。","店員は、転職活動のため有給休暇で休みです。それは労働者としての権利なので誰も文句は言えません。"];
-let lastStaffCallIndex=-1;
-function openStaffCall(){
- // Choose a new joke on each call without repeating the previous one.
- const choices=STAFF_CALL_MESSAGES.map((_,i)=>i).filter(i=>i!==lastStaffCallIndex);
- const index=choices[Math.floor(Math.random()*choices.length)];
+const STAFF_CALL_ORDER_KEY='sushi-staff-call-order';
+let staffCallRemaining=[],lastStaffCallIndex=-1;
+try{
+ const saved=JSON.parse(localStorage.getItem(STAFF_CALL_ORDER_KEY));
+ if(saved&&saved.messages===JSON.stringify(STAFF_CALL_MESSAGES)&&
+    Array.isArray(saved.remaining)&&new Set(saved.remaining).size===saved.remaining.length&&
+    saved.remaining.every(i=>Number.isInteger(i)&&i>=0&&i<STAFF_CALL_MESSAGES.length)&&
+    Number.isInteger(saved.last)&&saved.last>=0&&saved.last<STAFF_CALL_MESSAGES.length&&
+    !saved.remaining.includes(saved.last)){
+  staffCallRemaining=saved.remaining;lastStaffCallIndex=saved.last;
+ }
+}catch{}
+function nextStaffCallIndex(){
+ if(!staffCallRemaining.length){
+  staffCallRemaining=STAFF_CALL_MESSAGES.map((_,i)=>i);
+  // Fisher-Yates: show every message once before shuffling the next round.
+  for(let i=staffCallRemaining.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [staffCallRemaining[i],staffCallRemaining[j]]=[staffCallRemaining[j],staffCallRemaining[i]];
+  }
+  // Avoid an immediate repeat at the boundary between rounds as well.
+  const end=staffCallRemaining.length-1;
+  if(end>0&&staffCallRemaining[end]===lastStaffCallIndex){
+   const j=Math.floor(Math.random()*end);
+   [staffCallRemaining[end],staffCallRemaining[j]]=[staffCallRemaining[j],staffCallRemaining[end]];
+  }
+ }
+ const index=staffCallRemaining.pop();
  lastStaffCallIndex=index;
+ try{localStorage.setItem(STAFF_CALL_ORDER_KEY,JSON.stringify({
+  messages:JSON.stringify(STAFF_CALL_MESSAGES),remaining:staffCallRemaining,last:index
+ }))}catch{}
+ return index;
+}
+function openStaffCall(){
+ const index=nextStaffCallIndex();
  const modal=document.querySelector('#modal');
  modal.innerHTML='<h2>店員呼出</h2><p>'+esc(STAFF_CALL_MESSAGES[index])+'</p><p class="muted">擬似アプリ内の演出です。</p><button class="primary" data-close-dialog>閉じる</button>';
  if(language==='bilingual')applyBilingual(modal);
