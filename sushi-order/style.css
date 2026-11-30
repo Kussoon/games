@@ -329,3 +329,10 @@ body.app-screen-mode #toast{z-index:1100}
  #app .basket .order-navigation button .english-line,
  #app>footer:not(.home-footer) button .english-line{font-size:calc(13px * var(--reading-scale))}
 }
+
+/* v1.0.29: show home instructions below the title and a prominent practice badge. */
+header .home-information{display:flex;flex-direction:column;justify-content:flex-start;padding:6px 0 0;gap:3px;font-size:calc(14px * var(--reading-scale));line-height:1.5}
+header .home-information small{display:block;font-size:.9em}
+header .home-information .english-line{font-size:.8em}
+.notice .practice-badge{display:inline-flex;align-items:center;gap:8px;background:#f5cf72;color:#302b26;border:2px solid #fff3c7;border-radius:5px;padding:4px 12px;font-size:16px;font-weight:800;white-space:nowrap}
+.notice .practice-badge small{font-size:11px;font-weight:700}
