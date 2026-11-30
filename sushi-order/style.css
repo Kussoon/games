@@ -386,3 +386,8 @@ header .home-information .english-line{font-size:.8em}
  .panel-home .entry-dessert>img{transform:translateX(-4%)}
  .panel-home .entry-drinks>img{transform:translate(-3%,6px)}
 }
+
+/* v1.0.36: explicitly center flex children as well as button text in Safari. */
+.home-footer .phone-order{align-items:center;text-align:center}
+.home-footer .phone-order>small,
+.home-footer .phone-order>.bilingual-label{width:100%;text-align:center}
