@@ -238,17 +238,30 @@ body.app-screen-mode #toast{z-index:1100}
 /* v1.0.17: enlarge the ranking crown icon. */
 .entry-ranking .crown{font-size:clamp(42px,7vw,52px)}
 
-/* v1.0.20: align desktop navigation and cart actions on the bottom row. */
+/* v1.0.21: equal desktop navigation widths and aligned order screens. */
 .basket-history,.desktop-order-navigation{display:none}
 @media(min-width:760px) and (hover:hover) and (pointer:fine){
- #app .order-layout{gap:0}
+ #app .order-layout{gap:14px}
  #app .menu-area{display:flex;flex-direction:column;min-height:0;height:100%}
  #app .menu-area .products{height:auto;flex:1;min-height:0}
- #app .desktop-order-navigation{display:grid;grid-template-columns:1fr 1fr .9fr 1.3fr;gap:0;flex:0 0 46px;height:46px;margin:0;border-top:1px solid var(--line);overflow:hidden;background:#faf9f5}
+ #app .desktop-order-navigation{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;flex:0 0 46px;height:46px;margin:0;border-top:1px solid var(--line);overflow:hidden;background:#faf9f5}
  #app .desktop-order-navigation button{min-width:0;min-height:46px;padding:5px 4px;flex:none;border:0;border-right:1px solid var(--line);border-radius:0;background:#f7f5ef;font-size:clamp(12px,1.1vw,16px);overflow-wrap:anywhere}
  #app .desktop-order-navigation button.call{background:#4b4033;color:white}
  #app .desktop-order-navigation button:last-child{border-right:0}
  #app .basket .order-navigation{display:none}
  #app .basket>.primary{order:0;position:sticky;bottom:46px;min-height:46px;margin:0 0 2px;z-index:3}
  #app .basket-history{order:1;display:block;position:sticky;bottom:0;z-index:2;width:100%;min-height:46px;margin:0;padding:6px 8px;font-size:clamp(12px,1.1vw,16px);line-height:1.2}
+}
+
+/* v1.0.21: keep the five navigation actions on one desktop row. */
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ #app>footer:not(.home-footer){display:flex;flex-wrap:nowrap;gap:0}
+ #app>footer:not(.home-footer) button{flex:1 1 0;width:20%;min-width:0;grid-column:auto;white-space:normal}
+}
+.checkout-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(100%,760px);margin:12px auto 0}
+.checkout-actions button{width:100%;min-width:0;min-height:96px;margin:0;border:0;border-radius:10px;font-size:clamp(24px,3vw,40px);font-weight:800}
+.checkout-actions .secondary{background:#647b97;color:#fff}
+@media(max-width:759px){
+ .checkout-actions{gap:12px}
+ .checkout-actions button{min-height:72px;font-size:clamp(18px,5vw,28px)}
 }
