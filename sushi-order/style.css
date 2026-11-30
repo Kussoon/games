@@ -259,6 +259,8 @@ body.app-screen-mode #toast{z-index:1100}
  #app>footer:not(.home-footer) button{flex:1 1 0;width:20%;min-width:0;grid-column:auto;white-space:normal}
 }
 .checkout-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;width:min(100%,760px);margin:12px auto 0}
+
+.center-screen .checkout-actions button{min-width:0;margin:0}
 .checkout-actions button{width:100%;min-width:0;min-height:96px;margin:0;border:0;border-radius:10px;font-size:clamp(24px,3vw,40px);font-weight:800}
 .checkout-actions .secondary{background:#647b97;color:#fff}
 @media(max-width:759px){
