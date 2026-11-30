@@ -391,3 +391,8 @@ header .home-information .english-line{font-size:.8em}
 .home-footer .phone-order{align-items:center;text-align:center}
 .home-footer .phone-order>small,
 .home-footer .phone-order>.bilingual-label{width:100%;text-align:center}
+
+/* v1.0.39: keep the final buttons above Safari's bottom toolbar area. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ #app::after{content:"";display:block;width:100%;height:var(--page-bottom-button-height,56px);min-height:var(--page-bottom-button-height,56px);flex:0 0 var(--page-bottom-button-height,56px);background:#fff}
+}
