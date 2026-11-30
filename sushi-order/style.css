@@ -320,3 +320,12 @@ body.app-screen-mode #toast{z-index:1100}
 #app>footer:not(.home-footer) button{
  font-family:inherit;font-size:var(--menu-label-size);font-weight:700;line-height:1.45
 }
+
+#app .desktop-order-navigation button .english-line,
+#app .basket .order-navigation button .english-line,
+#app .basket-history .english-line,
+#app>footer:not(.home-footer) button .english-line{font-size:10px}
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ #app .basket .order-navigation button .english-line,
+ #app>footer:not(.home-footer) button .english-line{font-size:calc(13px * var(--reading-scale))}
+}
