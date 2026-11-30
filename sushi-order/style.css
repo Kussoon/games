@@ -232,7 +232,7 @@ body.app-screen-mode #toast{z-index:1100}
 #app>footer:not(.home-footer) button{min-width:0;overflow-wrap:anywhere}
 
 /* v1.0.16: keep bilingual campaign title labels readable at the same size. */
-.campaign-copy strong .bilingual-label{font-size:12px;line-height:1.2}
+.campaign-copy strong .bilingual-label{font-size:inherit;line-height:1.2}
 .campaign-copy strong .bilingual-label>span[lang="ja"]{font-size:inherit}
 
 /* v1.0.17: enlarge the ranking crown icon. */
@@ -285,3 +285,7 @@ body.app-screen-mode #toast{z-index:1100}
 /* v1.0.24: enlarge both campaign title lines equally. */
 .campaign-copy strong{font-size:clamp(36px,6.5vw,90px)}
 .campaign-copy strong span{font-size:1em}
+
+/* v1.0.25: preserve equal large Japanese campaign titles in bilingual mode. */
+.campaign-copy strong .bilingual-label>span[lang="ja"]{font-size:inherit}
+.campaign-copy strong .bilingual-label>.english-line{font-size:clamp(14px,1.5vw,21px);line-height:1.2;margin:4px 0 8px}
