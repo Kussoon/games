@@ -445,3 +445,7 @@ header .home-information .english-line{font-size:.8em}
  .payment-examples{gap:8px}.payment-mark{min-width:100px;min-height:55px;padding:9px 12px}
  .payment-credit{max-width:none;flex-basis:100%}
 }
+
+/* Half a second visible, half a second hidden; retain the button's space. */
+@keyframes replay-button-blink{0%,100%{opacity:1}50%{opacity:0}}
+#app .checkout-finished .finished-summary [data-action="reset"]{animation:replay-button-blink 1s step-end infinite}
