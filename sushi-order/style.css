@@ -379,3 +379,10 @@ header .home-information .english-line{font-size:.8em}
 
 /* v1.0.34: align header controls to the right after removing the table label. */
 #app header .tools{margin-left:auto;justify-content:flex-end}
+
+/* v1.0.35: balance the phone ranking icon and illustrated home tiles. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ .panel-home .entry-ranking .crown{font-size:calc(60px * var(--reading-scale));line-height:1.1}
+ .panel-home .entry-dessert>img{transform:translateX(-4%)}
+ .panel-home .entry-drinks>img{transform:translate(-3%,6px)}
+}
