@@ -296,3 +296,10 @@ body.app-screen-mode #toast{z-index:1100}
  .home-footer .language-label>span{align-self:center}
  .home-footer .language-label button{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
 }
+
+/* v1.0.27: visually separate phone subcategories from main categories. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ #app .subcategories{margin:4px 10px 12px;padding:12px 0 0;border-top:3px solid #9bafbe;gap:6px}
+ #app .subcategories button{background:#edf4f8;color:#28485f;border:1px solid #9bafbe;border-radius:12px}
+ #app .subcategories button.active{background:#325e7a;color:#fff;border-color:#325e7a;box-shadow:inset 0 0 0 2px #fff}
+}
