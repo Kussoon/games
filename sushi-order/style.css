@@ -366,3 +366,13 @@ header .home-information .english-line{font-size:.8em}
  .notice.has-home-language .language-label{grid-column:1;grid-row:2}
  .notice.has-home-language>span:not(.practice-badge){grid-row:3}
 }
+
+/* v1.0.33: bottom-align the language chooser with its label above both buttons. */
+@media(max-width:759px),(pointer:coarse) and (max-height:600px){
+ .notice.has-home-language{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end}
+ .notice.has-home-language>.practice-badge{grid-column:1;grid-row:1;align-self:start}
+ .notice.has-home-language>span:not(.practice-badge){grid-column:1;grid-row:2;min-width:0}
+ .notice.has-home-language .language-label{grid-column:2;grid-row:1/3;align-self:end;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:280px;row-gap:4px}
+ .notice.has-home-language .language-label>span{grid-column:1/-1;grid-row:1;text-align:center;align-self:end}
+ .notice.has-home-language .language-label button{grid-row:2}
+}
