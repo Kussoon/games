@@ -267,3 +267,12 @@ body.app-screen-mode #toast{z-index:1100}
  .checkout-actions{gap:12px}
  .checkout-actions button{min-height:72px;font-size:clamp(18px,5vw,28px)}
 }
+
+/* v1.0.22: arrange the PC home category tiles in the requested two rows. */
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ .entry-gunkan{grid-area:2/2}
+ .entry-side{grid-area:2/3}
+ .entry-dessert{grid-area:2/4}
+ .entry-drinks{grid-area:3/2/4/3}
+ .entry-ranking{grid-area:3/3/4/5}
+}
