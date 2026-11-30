@@ -97,7 +97,7 @@ function syncFooterSpace(){
 }
 window.addEventListener('resize',updateFooterSpace);
 function notify(t){const e=document.querySelector('#toast');e.textContent=t;e.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('visible'),2200)}
-function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.46</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">全てクリア</button></div></header>`}
+function header(){return `<header><div><h1>おすし注文タッチパネル（英語対応版） <span class="app-version" style="font-size:12px;font-weight:500;letter-spacing:0;color:#807766;white-space:nowrap;vertical-align:middle">v1.0.47</span></h1>${screen==='home'?`<div class="home-information"><span>メニューをタッチして、注文の練習を始めましょう</span><small>1回につき合計4皿まで選べます</small></div>`:'<small>イラストをタッチして、注文を体験しましょう</small>'}</div><div class="tools"><button class="text-btn text-size-control" data-action="display-settings">文字サイズ</button><button class="text-btn" data-action="fullscreen" aria-pressed="${isAppFullscreen()}">${isAppFullscreen()?'戻る':'全画面'}</button><button class="text-btn" data-action="reset">全てクリア</button></div></header>`}
 function desktopMenuNavigation(){return `<nav class="desktop-order-navigation" aria-label="注文ページ移動"><button data-action="prev">〈 前へ</button><button data-action="home">⌂ TOPへ</button><button class="call" data-action="call">♧ 店員呼出</button><button data-action="next">次へ 〉</button></nav>`}
 function menuNavigation(){return `<footer class="order-navigation"><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
 function footer(){if(screen==='menu')return '';if(screen==='home')return `<footer class="home-footer"><div class="language-label"><span>Language</span><button data-language="ja" aria-pressed="${language==='ja'}">日本語${language==='bilingual'?'<small>Japanese</small>':''}</button><button data-language="bilingual" aria-pressed="${language==='bilingual'}">バイリンガル<small>Japanese & English</small></button></div><button data-action="phone-info" class="phone-order">▣ スマホで注文<small>タッチパネルで練習できます</small></button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">→ 注文履歴・お会計へ</button></footer>`;return `<footer><button data-action="prev" ${screen!=='menu'?'disabled':''}>〈 前へ</button><button data-action="home">⌂ TOPへ</button><button data-action="next" ${screen!=='menu'?'disabled':''}>次へ 〉</button><button class="call" data-action="call">♧ 店員呼出</button><button class="history-link" data-action="history">注文履歴・お会計</button></footer>`}
@@ -142,7 +142,27 @@ if(screen==='confirm')content=nav()+`<section class="screen"><h2>ご注文内容
 if(screen==='thanks')content=`<section class="center-screen"><div class="plates">🍣</div><h2>ご注文いただきありがとうございます。<br>承りました、少々お待ちください。</h2><button class="primary" data-action="menu">画面にタッチすると戻ります。</button><small>擬似注文を受け付けました</small></section>`;
 if(screen==='history')content=`<section class="screen"><h2>ご注文履歴</h2><div class="history-layout"><div><table><thead><tr><th>商品名</th><th>数量</th><th>単価</th><th>金額</th><th>状態</th></tr></thead><tbody>${history.map(r=>`<tr><td>${esc(byId[r.id].name)}</td><td>${r.qty}</td><td>${money(byId[r.id].price)}</td><td>${money(byId[r.id].price*r.qty)}</td><td>○</td></tr>`).join('')||'<tr><td colspan="5">まだ注文がありません。</td></tr>'}</tbody></table><p class="muted">このアプリでは、注文した商品をすべて提供済みとして扱います。</p></div><aside><p>現在の合計金額（税込）</p><div class="amount">${money(sum(history))}</div><h3>割り勘計算</h3><div class="counter"><button class="round" data-action="people-minus" ${people<=1?'disabled':''}>−</button><b>${people}人</b><button class="round" data-action="people-plus">＋</button></div><p>お一人あたり</p><div class="amount">${money(Math.ceil(sum(history)/people))}</div><button class="primary" data-action="checkout" ${!history.length||closed?'disabled':''}>${closed?'お会計済み':'→ お会計へ'}</button></aside></div></section>`;
 if(screen==='checkout')content=`<section class="center-screen"><h2>お会計でよろしいでしょうか？<br>届いていない商品が無いか<br>ご確認いただけましたでしょうか？</h2><p>「はい」をタッチすると、以降のご注文はできません。</p><div class="amount">${money(sum(history))}</div><div class="checkout-actions"><button class="primary" data-action="finish">はい</button><button class="secondary" data-action="history">いいえ</button></div></section>`;
-if(screen==='finished')content=`<section class="center-screen"><div class="plates">🍵</div><h2>ご利用ありがとうございました。</h2><p>お会計金額（税込）</p><div class="amount">${money(sum(history))}</div><p>注文体験が完了しました。</p><button class="primary" data-action="reset">もう一度あそぶ</button></section>`;
+if(screen==='finished')content=`<section class="screen checkout-finished" aria-label="お会計後のご案内">
+ <div class="checkout-finished-main"><div class="checkout-finished-copy">
+  <h2>ご利用くださいましてありがとうございます。<br>またのご来店をお待ちしております。</h2>
+  <p class="cashier-instruction">座席票をレジまでお持ち下さい。</p>
+  <p class="practice-reminder">練習用の画面です。実際の注文・決済は行いません。</p>
+ </div><aside class="table-slip" aria-label="練習用の座席票">
+  <span class="slip-practice">練習用</span><strong>座席票</strong><span>カウンター席番号</span>
+  <b class="slip-number">77</b><small>にお掛けください。</small>
+  <div class="slip-barcode" aria-hidden="true"></div>
+ </aside></div>
+ <div class="cashier-payment">
+  <h3>下記決済は「有人レジ」のご利用をお願いいたします。</h3>
+  <p>※セルフレジではお取り扱いできません。</p>
+  <div class="payment-examples" aria-label="お支払い方法の表示例">
+   <span class="payment-mark payment-id" lang="en">iD</span><span class="payment-mark payment-nanaco" lang="en">nanaco</span>
+   <span class="payment-mark payment-apple" lang="en">Apple Pay</span><span class="payment-mark payment-quick" lang="en">QUICPay</span>
+   <span class="payment-mark payment-credit">各社クレジットカード・タッチ決済</span>
+  </div>
+ </div>
+ <div class="finished-summary"><span>お会計金額（税込）</span><strong>${money(sum(history))}</strong><button class="secondary" data-action="reset">もう一度あそぶ</button></div>
+</section>`;
 document.querySelector('.notice .language-label')?.remove();
 app.innerHTML=header()+content+footer();if(language==='bilingual')applyBilingual(app);syncFullscreenButton();syncHomeLanguagePlacement();syncFooterSpace();if(scrollToTop)showPageStart(revision);}
 

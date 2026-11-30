@@ -17,3 +17,7 @@ function applyBilingual(root){
  for(const node of nodes){if(node.parentElement.closest('.language-label,.english-line,script,style'))continue;const en=englishText(node.nodeValue);if(!en)continue;
  const wrap=document.createElement('span');wrap.className='bilingual-label';const ja=document.createElement('span');ja.lang='ja';ja.textContent=node.nodeValue;const english=document.createElement('span');english.className='english-line';english.lang='en';english.textContent=en;wrap.append(ja,english);node.replaceWith(wrap);}
 }
+
+Object.assign(ENGLISH,{"ご利用くださいましてありがとうございます。":"Thank you for dining with us.","またのご来店をお待ちしております。":"We look forward to seeing you again.","座席票をレジまでお持ち下さい。":"Please bring your table slip to the cashier.","練習用の画面です。実際の注文・決済は行いません。":"This is a practice screen. No real orders or payments.","下記決済は「有人レジ」のご利用をお願いいたします。":"Please use a staffed register for the payment methods below.","※セルフレジではお取り扱いできません。":"These payment methods are not available at self-checkout.","各社クレジットカード・タッチ決済":"Credit cards & contactless payments"});
+
+Object.assign(ENGLISH,{"座席票":"Table slip","カウンター席番号":"Counter seat number","にお掛けください。":"Please take this seat."});
