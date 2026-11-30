@@ -281,3 +281,7 @@ body.app-screen-mode #toast{z-index:1100}
 @media(min-width:760px) and (hover:hover) and (pointer:fine){
  .panel-home .entry-ranking>span{font-size:clamp(12px,1.35vw,19px)}
 }
+
+/* v1.0.24: enlarge both campaign title lines equally. */
+.campaign-copy strong{font-size:clamp(36px,6.5vw,90px)}
+.campaign-copy strong span{font-size:1em}
