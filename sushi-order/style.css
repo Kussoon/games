@@ -336,3 +336,14 @@ header .home-information small{display:block;font-size:.9em}
 header .home-information .english-line{font-size:.8em}
 .notice .practice-badge{display:inline-flex;align-items:center;gap:8px;background:#f5cf72;color:#302b26;border:2px solid #fff3c7;border-radius:5px;padding:4px 12px;font-size:16px;font-weight:800;white-space:nowrap}
 .notice .practice-badge small{font-size:11px;font-weight:700}
+
+/* v1.0.30: make header controls visibly actionable and center the table label. */
+#app header .tools .text-btn{
+ background:#fff;border:1px solid #b5aa94;border-radius:7px;
+ padding:8px 12px;min-height:44px;color:#514631;
+ box-shadow:0 2px 0 #d5cec0;text-align:center
+}
+#app header .tools .text-btn:active{background:#eee7d8;box-shadow:none;transform:translateY(1px)}
+#app header .table-no{text-align:center}
+#app header .table-no .bilingual-label{width:100%;text-align:center}
+#app header .table-no .english-line{text-align:center}
