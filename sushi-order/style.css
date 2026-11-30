@@ -237,3 +237,18 @@ body.app-screen-mode #toast{z-index:1100}
 
 /* v1.0.17: enlarge the ranking crown icon. */
 .entry-ranking .crown{font-size:clamp(42px,7vw,52px)}
+
+/* v1.0.18: desktop bottom navigation aligns with the cart history action. */
+.basket-history,.desktop-order-navigation{display:none}
+@media(min-width:760px) and (hover:hover) and (pointer:fine){
+ #app .order-layout{gap:0}
+ #app .menu-area{display:flex;flex-direction:column;min-height:0;height:100%}
+ #app .menu-area .products{height:auto;flex:1;min-height:0}
+ #app .desktop-order-navigation{display:grid;grid-template-columns:1fr 1fr .9fr 1.3fr;gap:0;flex:0 0 46px;height:46px;margin-bottom:46px;border-top:1px solid var(--line);overflow:hidden;background:#faf9f5}
+ #app .desktop-order-navigation button{min-width:0;min-height:46px;padding:5px 4px;flex:none;border:0;border-right:1px solid var(--line);border-radius:0;background:#f7f5ef;font-size:clamp(12px,1.1vw,16px);overflow-wrap:anywhere}
+ #app .desktop-order-navigation button.call{background:#4b4033;color:white}
+ #app .desktop-order-navigation button:last-child{border-right:0}
+ #app .basket .order-navigation{display:none}
+ #app .basket-history{display:block;position:sticky;bottom:46px;z-index:2;width:100%;min-height:46px;margin:0 0 2px;padding:6px 8px;font-size:clamp(12px,1.1vw,16px);line-height:1.2}
+ #app .basket>.primary{position:sticky;bottom:0;min-height:46px;z-index:3}
+}
