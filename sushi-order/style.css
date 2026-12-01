@@ -450,7 +450,7 @@ header .home-information .english-line{font-size:.8em}
 @keyframes replay-button-blink{0%,100%{opacity:1}50%{opacity:0}}
 #app .checkout-finished .finished-summary [data-action="replay"]{animation:replay-button-blink 1s step-end infinite}
 
-/* Desktop menu pages consistently have four columns and two rows. */
+/* Desktop menu pages use their configured column count and two rows. */
 @media(min-width:760px){
- #app .menu-area .products{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #app .menu-area .products{grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
 }

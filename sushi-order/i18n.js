@@ -23,3 +23,5 @@ Object.assign(ENGLISH,{"ご利用くださいましてありがとうござい�
 Object.assign(ENGLISH,{"座席票":"Table slip","カウンター席番号":"Counter seat number","にお掛けください。":"Please take this seat."});
 
 Object.assign(ENGLISH,{"軍艦①":"Gunkan 1","軍艦②":"Gunkan 2","軍艦③":"Gunkan 3","軍艦④":"Gunkan 4","いなり・巻物①":"Inari & rolls 1","いなり・巻物②":"Inari & rolls 2","えび①":"Shrimp 1","えび②":"Shrimp 2","えび③":"Shrimp 3","まぐろ②・かつお":"Tuna 2 & bonito","まぐろ③・かつお":"Tuna 3 & bonito","いか・たこ①":"Squid & octopus 1","いか・たこ②":"Squid & octopus 2","青魚・えんがわ・真鯛①":"Blue-backed fish, flounder & sea bream 1","青魚・えんがわ・真鯛②":"Blue-backed fish, flounder & sea bream 2","肉・野菜①":"Meat & vegetables 1","肉・野菜②":"Meat & vegetables 2","日本酒・焼酎・シードル①":"Sake, shochu & cider 1","日本酒・焼酎・シードル②":"Sake, shochu & cider 2"});
+
+Object.assign(ENGLISH,{"まぐろ②":"Tuna 2","かつお":"Bonito","自慢のサーモン":"Salmon","肉・野菜":"Meat & vegetables"});
