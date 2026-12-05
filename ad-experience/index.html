@@ -124,8 +124,12 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .video-ad.playing .sound-mark{animation:audio-notice 1s step-end infinite}
 @keyframes gentle-motion{from{left:18%}to{left:82%}}
 @keyframes audio-notice{0%,100%{color:#8d241b}50%{color:transparent}}
-.timed-video{padding:20px 6px 6px;gap:2px}
-.timed-video .wait{margin-top:0;padding:2px 8px;line-height:1.3}
+.waiting-ad{padding-top:44px}
+.waiting-ad .wait{position:absolute;top:5px;right:5px;z-index:3;margin:0}
+.timed-video{padding:38px 6px 6px;gap:2px}
+.timed-video.has-skip{padding-top:82px}
+.timed-controls{position:absolute;top:5px;right:5px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;max-width:calc(100% - 10px)}
+.timed-video .wait{margin:0;padding:2px 8px;line-height:1.3}
 .timed-video .tagline{font-size:.75rem}
 .timed-video .big{font-size:clamp(1.3rem,4.6vw,2.15rem)}
 .mini-video{position:absolute;z-index:5;width:44%;height:115px;bottom:4px;right:4px;gap:2px;padding:18px 4px 6px;border:5px solid #000;box-shadow:0 4px 11px #0003}
@@ -170,6 +174,7 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){main{padding-top:28px}.topline{margin-bottom:18px}h1{margin:0 0 18px}.lead{line-height:1.85;margin:0 0 22px}.notice{margin:0 0 24px;padding:15px 18px;line-height:1.85}}
 @media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -182,10 +187,10 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/games/">← 学ぶ・遊ぶへ戻る</a><span class="version">v1.0</span></div>
+<div class="topline"><a href="/games/">← 学ぶ・遊ぶへ戻る</a><span class="version">v1.1</span></div>
 <h1>わずらわしい広告 23種類の疑似体験</h1>
 <p class="lead"><a href="https://www.betterads.org/standards/">Better Ads Standards</a>のページを見て、具体的にどのような広告を我々は不快に思うのかを視覚的に体験できるようにしてみたいと思い、このページを作りました。</p>
-<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。点滅は0.5秒間隔で切り替え、強い明暗差は避けています。「音声が出ています」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。<br>短い動画の基準は本編8分以下を対象とします。画面・広告素材・秒数の一部は体験用の例です。</div>
+<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。「音声が出ている設定です」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。</div>
 <section class="panel" aria-label="広告疑似体験">
   <div class="tabs" id="tabs" aria-label="閲覧環境">
     <button class="tab" type="button" data-group="0" aria-pressed="true">PCのWeb<small>6種類</small></button>
@@ -333,7 +338,7 @@ function basicAd(cls='',text='週末限定！',video=false,sound=false){
   a.innerHTML='<span class="sponsored">サンプル広告</span>'+
     (video?'<div class="ad-scene" aria-hidden="true"><span class="moving-cup">☕</span></div>':'<span class="mark" aria-hidden="true">☕</span>')+
     '<div class="big">'+text+'</div><div class="tagline">架空のカフェのキャンペーン</div><span class="fake-cta" aria-hidden="true">今だけお得</span>'+
-    (sound?'<span class="sound-mark" aria-label="音声が出ている想定（実際は無音）">音声が出ています</span>':'')+
+    (sound?'<span class="sound-mark" aria-label="音声が出ている想定（実際は無音）">音声が出ている設定です</span>':'')+
     (video?'<span class="ad-progress"></span>':'');
   return a;
 }
@@ -373,14 +378,14 @@ function overlayWith(ad,full=false){const over=el('div','overlay'+(full?' full':
 function removeOverlay(over){over.restoreUnder();over.remove()}
 function closeOverlay(over,text){removeOverlay(over);setStatus(text||'広告を閉じました。続きを体験できます。')}
 function waitingOverlay(seconds,done,label){
-  const ad=basicAd('',label);const over=overlayWith(ad,true);
+  const ad=basicAd('waiting-ad',label);const over=overlayWith(ad,true);
   const wait=el('div','wait');ad.append(wait);
   const go=button('記事へ進む','ad-control',finish);go.disabled=true;ad.append(go);
   let remaining=seconds,finished=false;
   function finish(){if(finished||remaining>0)return;finished=true;removeOverlay(over);done()}
-  function update(){wait.textContent=remaining>0?'あと '+remaining+' 秒':'表示可能になりました';go.disabled=remaining>0}
+  function update(){wait.textContent='あと '+remaining+' 秒';go.disabled=remaining>0}
   update();
-  const id=timer(()=>{remaining--;update();if(remaining<=0){cancelTimer(id);finish()}},1000,true);
+  const id=timer(()=>{remaining--;update();if(remaining<=0){cancelTimer(id);setStatus('「記事へ進む」を押すと広告が閉じます。')}},1000,true);
 }
 function insertAfterBlock(body,ad,n=0){const blocks=body.querySelectorAll('.article-block');blocks[n].after(ad)}
 function addSticky(){const a=basicAd('sticky-ad','画面下部の固定広告');screen.append(a);return a}
@@ -497,15 +502,15 @@ function videoBase(active){
 }
 function timedVideo({duration,skip,onDone,label}){
   const ad=basicAd('timed-video','動画広告',true);ad.querySelector('.tagline').textContent=label;ad.querySelector('.fake-cta').remove();
-  const over=overlayWith(ad,true);const wait=el('div','wait');ad.append(wait);
+  const over=overlayWith(ad,true);const controls=el('div','timed-controls');const wait=el('div','wait');controls.append(wait);ad.append(controls);
   let remaining=duration,done=false;
   const control=skip===null?null:button('スキップ','ad-control',finish);
-  if(control)ad.append(control);
+  if(control){ad.classList.add('has-skip');controls.append(control)}
   const progress=ad.querySelector('.ad-progress');
   function update(){
-    wait.textContent='広告　残り '+remaining+' 秒';
+    wait.textContent='広告残り '+remaining+' 秒';
     progress.style.width=((duration-remaining)/duration*100)+'%';
-    if(control){const until=Math.max(0,skip-(duration-remaining));control.disabled=until>0;control.textContent=until>0?'スキップまで '+until+' 秒':'広告をスキップ'}
+    if(control){const until=Math.max(0,skip-(duration-remaining));control.disabled=until>0;control.textContent=until>0?'スキップまで残り '+until+' 秒':'広告をスキップ'}
   }
   function finish(){if(done)return;if(remaining>0&&(skip===null||duration-remaining<skip))return;done=true;cancelTimer(id);removeOverlay(over);onDone()}
   update();const id=timer(()=>{remaining--;update();if(remaining<=0)finish()},1000,true);
