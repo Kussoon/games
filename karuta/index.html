@@ -1,0 +1,403 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="canonical" href="https://kussoon.com/games/karuta/"><meta name="description" content="小倉百人一首の全100首を、上の句から下の句を選ぶかるたで覚えよう。紅葉の水面を泳ぐ鯉とともに、3枚・5枚・6枚の札から挑戦できます。"><meta name="theme-color" content="#101f1c"><title>歌あそび｜百人一首｜Kussoon</title><style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101f1c;color:#f8edda;font-family:system-ui,-apple-system,sans-serif}button,select{font:inherit;touch-action:manipulation}button{cursor:pointer}main{max-width:540px;margin:auto;padding:12px 12px max(18px,env(safe-area-inset-bottom));position:relative}header{display:flex;justify-content:space-between;align-items:center;padding:0 4px 8px}h1{font:700 22px 'Yu Mincho','Hiragino Mincho ProN',serif;margin:0;letter-spacing:.12em}small{font-size:10px;color:#c9af7d;letter-spacing:.12em}.stats{display:flex;gap:10px;font-size:12px;color:#dacba9;align-items:center}.progress{height:4px;background:#34413b;border-radius:4px;margin-bottom:9px;overflow:hidden}.progress i{height:100%;display:block;background:#d4af64;transition:width .3s}.question{position:relative;overflow:hidden;background:radial-gradient(ellipse at 95% 0,#efe0af,transparent 55%),#f7eed7;color:#302a22;border:1px solid #c6a56b;border-radius:9px;padding:8px 12px 10px;text-align:center;box-shadow:0 3px 13px #0004}.question:before,.question:after{content:'✿';position:absolute;color:#b88f5340;font-size:85px;line-height:1;pointer-events:none}.question:before{left:-25px;bottom:-30px}.question:after{right:-12px;top:-30px}.eyebrow{font-size:10px;letter-spacing:.28em;color:#78603b}#upper{position:relative;font:600 clamp(18px,5.6vw,25px)/1.35 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.09em;margin:3px 0}#reading{font-size:11px;color:#705b40;min-height:16px;position:relative}.board{position:relative;isolation:isolate;overflow:hidden;margin-top:10px;aspect-ratio:1/1.03;border:1px solid #846d43;border-radius:10px;background:repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 5px),repeating-linear-gradient(0deg,#151d1614 0 1px,transparent 1px 4px),radial-gradient(ellipse at 45% 45%,#b9bc8a,#7c8f67 85%);box-shadow:inset 0 0 25px #2d452d77}.board:before{position:absolute;content:'';inset:0;background:linear-gradient(90deg,transparent 49.6%,#586c4277 49.6% 50.4%,transparent 50.4%);z-index:-1}.leaf{position:absolute;pointer-events:none;font-size:20px;color:#984d2f;opacity:.45;z-index:-1}.tile{position:absolute;width:27%;height:29%;padding:4px;border:1px solid #22452d;border-radius:4px;background:repeating-linear-gradient(45deg,#36764c 0 5px,#438158 5px 6px);box-shadow:2px 5px 7px #17281c66;transform:translate(-50%,-50%) rotate(var(--r));transition:filter .2s,opacity .35s;animation:deal .36s both;animation-delay:var(--delay);color:#251e17}.tile .paper{background:linear-gradient(125deg,#fffef8,#f2e7ca);border:1px solid #d3c4a1;width:100%;height:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:2%;padding:3%;border-radius:1px}.tile .column{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;font:600 clamp(13px,4.15vw,22px)/1.16 'Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.02em}.tile:focus-visible{outline:3px solid #fff}.tile.wrong{animation:shake .35s both;filter:sepia(1) saturate(2)}.tile.good{z-index:3;animation:take .65s both;box-shadow:0 0 20px 8px #ffdb6c;background:#e0ad42}.tile.dim{opacity:.35;pointer-events:none}.tile.hinted{box-shadow:0 0 0 3px #ffd56b,0 0 14px #fff0a0}.tile:disabled{cursor:default}.board[data-count="3"] .tile{width:29%;height:32%}.board[data-count="5"] .tile{width:28%;height:31%}.board[data-count="3"]{aspect-ratio:1/0.81}.board[data-count="5"]{aspect-ratio:1/.96}@keyframes deal{from{opacity:0;transform:translate(-50%,-35%) rotate(calc(var(--r) - 12deg)) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}}@keyframes shake{0%,100%{transform:translate(-50%,-50%) rotate(var(--r))}25%,75%{transform:translate(-55%,-50%) rotate(calc(var(--r) - 4deg))}50%{transform:translate(-45%,-50%) rotate(calc(var(--r) + 4deg))}}@keyframes take{0%{transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}45%{transform:translate(-50%,-63%) rotate(0deg) scale(1.15);filter:brightness(1.22)}100%{transform:translate(-50%,-65%) rotate(0deg) scale(1.04)}}.result{min-height:56px;margin:7px 0 6px;text-align:center;font-size:13px;color:#ebd9b1;display:flex;flex-direction:column;justify-content:center;gap:3px}.result strong{color:#ffe0a0;font-size:17px}.result .answer{font-family:'Yu Mincho',serif;color:#fff5de;font-size:15px}.actions{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:7px}.actions button,select,.restart{border:1px solid #7a795e;background:#2a4034;color:#f5ebd4;padding:10px 5px;border-radius:8px;font-size:13px}.actions .next,.restart{background:#d8b36b;color:#2e291f;border-color:#e4c582;font-weight:700}.actions button:disabled{opacity:.4;cursor:default}.settings{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:11px;color:#c1bca5;font-size:11px}.settings select{padding:6px;font-size:12px}.settings button{background:none;border:0;color:#c9c5ad;text-decoration:underline;font-size:12px}.petal{position:absolute;z-index:4;pointer-events:none;color:#ffe39a;font-size:17px;animation:fly .8s ease-out forwards}@keyframes fly{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(var(--x),var(--y)) rotate(140deg) scale(.8);opacity:0}}.summary{position:absolute;inset:0;background:#172b22e8;display:grid;place-content:center;text-align:center;padding:20px;z-index:5;color:#ffebbe}.summary h2{font:700 28px 'Yu Mincho',serif;margin:4px}.summary b{font-size:50px}.summary p{line-height:1.7}.summary .restart{padding:12px 30px}.note{text-align:center;color:#acb19f;font-size:10px;margin:12px 0 0}.note a{color:inherit}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}@media(min-width:480px){.board{max-height:470px}.tile .column{font-size:22px}}
+@media(max-height:750px) and (max-width:479px){main{padding-top:8px}header{padding-bottom:5px}h1{font-size:19px}.progress{margin-bottom:6px}.question{padding:6px 10px}#upper{font-size:clamp(17px,4.9vw,21px);line-height:1.23;margin:2px 0}#reading:empty{min-height:0}.board{aspect-ratio:1/.96;margin-top:7px}.tile .column{font-size:clamp(12px,3.9vw,18px)}.result{min-height:42px;margin:5px 0;font-size:12px}.actions button{padding:9px 4px}.settings{margin-top:7px}.note{margin-top:7px}}
+
+/* v0.2: compact vertical poem and curved card exchange. */
+#upper{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:center;gap:clamp(10px,4vw,20px);font-size:clamp(16px,4.8vw,22px);line-height:1.12;letter-spacing:0;margin:5px 0 2px;min-height:7.1em}
+#upper>div{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap}
+#reading:empty{min-height:0}
+.board.swapping .tile{pointer-events:none}
+.board .tile.swirl-out{z-index:2;animation:swirl 580ms cubic-bezier(.45,.05,.7,.95) var(--swirl-delay) both}
+.board .tile.swirl-in{z-index:2;animation:swirl 560ms cubic-bezier(.45,.05,.7,.95) var(--swirl-delay) reverse both}
+@keyframes swirl{
+0%{left:var(--x0);top:var(--y0);transform:translate(-50%,-50%) rotate(var(--r));opacity:var(--start-opacity,1)}
+28%{left:var(--x1);top:var(--y1);transform:translate(-50%,-50%) rotate(calc(var(--r) + 65deg)) scale(.84);opacity:var(--start-opacity,1)}
+56%{left:var(--x2);top:var(--y2);transform:translate(-50%,-50%) rotate(calc(var(--r) + 145deg)) scale(.57);opacity:.8}
+80%{left:var(--x3);top:var(--y3);transform:translate(-50%,-50%) rotate(calc(var(--r) + 220deg)) scale(.28);opacity:.65}
+100%{left:50%;top:50%;transform:translate(-50%,-50%) rotate(calc(var(--r) + 300deg)) scale(.03);opacity:0}
+}
+@media(max-height:750px) and (max-width:479px){#upper{font-size:clamp(15px,4.2vw,18px);min-height:7.1em;line-height:1.1;gap:12px}}
+
+/* v0.3: one shared playfield, staggered layout from the supplied sketch. */
+.board,.board[data-count="3"],.board[data-count="5"],.board[data-count="6"]{aspect-ratio:1/1.18;max-height:none;margin-top:7px}
+.playfield .question{position:absolute;left:50%;top:-5%;transform:translateX(-50%);width:34%;height:39%;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;z-index:1;pointer-events:none}
+.playfield .question:before,.playfield .question:after{font-size:38px}
+.playfield .question:before{left:-9px;bottom:-12px}
+.playfield .question:after{right:-6px;top:-12px}
+.playfield .question .eyebrow{font-size:clamp(9px,2.4vw,12px);line-height:1.15;letter-spacing:.16em;white-space:nowrap}
+.playfield #upper{flex:1;min-height:0;margin:4px 0 0;align-items:flex-start;justify-content:center;gap:clamp(3px,1.4vw,8px);font-size:clamp(12px,3.45vw,19px);line-height:1.12;letter-spacing:0}
+.board .tile,.board[data-count="3"] .tile,.board[data-count="5"] .tile,.board[data-count="6"] .tile{width:25%;height:26%}
+.board .tile .column{font-size:clamp(12px,3.8vw,20px)}
+.board .tile.good{z-index:3}
+#reading{font-size:11px;text-align:center;color:#dfcba1;margin:4px 0 0;min-height:0}
+#reading:empty{display:none}
+@media(max-width:350px){.playfield #upper{font-size:clamp(10px,3.3vw,11.5px);gap:3px}.playfield .question{padding-top:4px}.board .tile .column{font-size:11.5px}}
+/* v0.4: emphasize the upper verse without enlarging the card. */
+h1 .version{font:500 11px/1.2 system-ui,-apple-system,sans-serif;color:#c9af7d;letter-spacing:.03em;margin-left:4px;white-space:nowrap}
+.playfield #upper{font-weight:700;font-size:clamp(12px,3.95vw,22px)}
+.playfield #upper[data-long="true"]{font-size:clamp(11px,3.5vw,19px)}
+@media(max-width:350px){.playfield #upper{font-size:12px}.playfield #upper[data-long="true"]{font-size:clamp(10px,3.3vw,11.5px)}}
+@supports (font-size:1cqh) and (container-type:size){
+ .playfield .question{container-type:size}
+ .playfield #upper,.playfield #upper[data-long="true"]{font-size:min(clamp(12px,4.05vw,22px),calc((100cqh - 21px)/var(--longest,8)))}
+}
+/* v0.5: only the question card extends beyond the mat; moving cards stay clipped. */
+.playfield{position:relative;margin-top:7px;isolation:isolate}
+.playfield .board,.playfield .board[data-count="3"],.playfield .board[data-count="5"],.playfield .board[data-count="6"]{margin-top:0}
+.playfield .question[hidden]{display:none}
+/* v0.6: use the enlarged question card's available space, and lengthen answer cards. */
+.playfield #upper,.playfield #upper[data-long="true"]{flex:0 0 auto;margin:auto 0;gap:clamp(4px,1.55vw,9px);font-size:clamp(12px,4.9vw,26px)}
+.playfield #upper[data-long="true"]{font-size:clamp(11px,4vw,21px)}
+@supports (font-size:1cqh) and (container-type:size){
+ .playfield #upper,.playfield #upper[data-long="true"]{font-size:min(clamp(13px,5.6vw,29px),calc((100cqh - 25px)/var(--longest,8)))}
+}
+/* v0.7: exactly three vertical columns, balanced lengths and a common top edge. */
+.board .tile .lower-lines{display:flex;flex-direction:row-reverse;align-items:flex-start;justify-content:center;gap:2px;max-width:100%;max-height:100%}
+@supports (font-size:1cqh) and (container-type:size){
+ .board .tile .paper{container-type:size}
+ .board .tile .column{font-size:min(clamp(12px,3.8vw,20px),calc((100cqh - 2px)/(var(--linechars,6)*1.03)),calc((100cqw - 4px)/3.6))}
+}
+@media(max-width:350px){.board .tile .lower-lines{gap:1px}}
+/* v0.8: original autumn pond artwork, in place of the tatami. */
+.board{background:#453b30 url('./karuta-autumn-pond.webp') center/cover no-repeat;box-shadow:inset 0 0 18px #25170c55;border-color:#947448}
+.board:before{content:none}
+.board .leaf{display:none}
+/* v0.9: generous horizontal use of the upper card, and gentle water glints. */
+.playfield #upper,.playfield #upper[data-long="true"]{width:100%;padding-inline:2px;justify-content:space-between;gap:0}
+@supports (font-size:1cqh) and (container-type:size){
+ .playfield #upper,.playfield #upper[data-long="true"]{font-size:min(clamp(13px,5.6vw,29px),calc((100cqh - 25px)/var(--longest,8)),calc((100cqw - 4px)/3.36))}
+}
+.water-glints{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.board .tile{z-index:1}
+.board .tile.good{z-index:3}
+.water-glint{position:absolute;width:var(--glint-size);height:calc(var(--glint-size)*.55);transform:translate(-50%,-50%) rotate(var(--glint-angle)) scale(.4);opacity:0;border-radius:50%;background:radial-gradient(ellipse,#fffff6 0%,#fff8d9e8 10%,#ffdf8e80 29%,#ffefbe30 48%,transparent 73%);animation:pond-glint var(--glint-duration) ease-in-out var(--glint-delay) infinite;pointer-events:none}
+.water-glint:before,.water-glint:after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;background:linear-gradient(90deg,transparent,#fff2c59c 35%,#fffff9 50%,#fff2c59c 65%,transparent);width:100%;height:2px;transform:translate(-50%,-50%)}
+.water-glint:after{width:58%;height:1px;transform:translate(-50%,-50%) rotate(90deg)}
+.water-glint:nth-child(3n):after{display:none}
+@keyframes pond-glint{0%,34%,100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--glint-angle)) scale(.42)}52%{opacity:.96;transform:translate(-50%,-50%) rotate(var(--glint-angle)) scale(1.15)}72%{opacity:.35;transform:translate(-50%,-50%) rotate(var(--glint-angle)) scale(.82)}88%{opacity:0;transform:translate(-50%,-50%) rotate(var(--glint-angle)) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.water-glints{display:none}}
+/* v0.11: match the answer cards' proportional vertical column spacing.
+   Fit the question card around the text instead of redistributing spare width. */
+.playfield .question{container-type:normal;width:max-content;max-width:calc(34% + 30px);padding-inline:20px}
+.playfield #upper,.playfield #upper[data-long="true"]{width:max-content;max-width:calc(100% + .26em);padding-inline:0;justify-content:center;gap:.26em;margin-inline:-.13em;line-height:1.16;font-size:clamp(12px,4.9vw,26px)}
+.playfield #upper[data-long="true"]{font-size:clamp(10px,3.5vw,19px)}
+@supports (font-size:1cqw) and (container-type:inline-size){
+ .playfield{container-type:inline-size}
+ .playfield #upper,.playfield #upper[data-long="true"]{font-size:min(clamp(13px,5.6vw,29px),calc((46.02cqw - 38px)/var(--longest,8)),calc((34cqw - 12px)/3.74),calc((34.8cqw - 44px)/3.74))}
+}
+/* v0.15: animated pond behind the original sparkle and cards. */
+.koi-pond{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;visibility:hidden}
+.koi-pond.ready{visibility:visible}
+.koi-pond canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.koi-pond{display:none}}
+/* v0.16: four actions and review results. */
+.actions{grid-template-columns:1fr 1fr 1.3fr 1.25fr;gap:5px}
+.actions button{white-space:nowrap;font-size:clamp(10px,3vw,13px)}
+.summary{gap:5px}
+.summary p{margin:3px 0;font-size:clamp(12px,3.4vw,15px)}
+.summary .restart{padding:10px 12px;margin-top:5px}
+.summary .retry:disabled{opacity:.4;cursor:default}
+.summary .restart:not(.retry){background:#2a4034;color:#f5ebd4;border-color:#7a795e}
+/* v0.17: slightly taller answer cards; retain the previous font-size ceiling.
+   6.02553cqw + .69123px is the extra card height at the existing 25% width
+   and 1:1.18 board aspect ratio, accounting for the existing borders/padding. */
+.board .tile,.board[data-count="3"] .tile,.board[data-count="5"] .tile,.board[data-count="6"] .tile{height:27.2%}
+@supports (font-size:1cqh) and (container-type:size){
+ .board .tile .column{font-size:min(clamp(12px,3.8vw,20px),calc((100cqh - 2px - 6.02553cqw - .69123px)/(var(--linechars,6)*1.03)),calc((100cqw - 4px)/3.6))}
+}
+/* v0.18: group secondary settings centrally, away from Next. */
+.settings{justify-content:center;gap:clamp(16px,5vw,30px)}
+.settings label{display:flex;align-items:center;gap:5px}
+.settings #reset{border:1px solid #7a795e;border-radius:8px;background:#2a4034;color:#f5ebd4;text-decoration:none;padding:8px 12px;min-height:36px;white-space:nowrap}
+.settings #reset:disabled{opacity:.4;cursor:default}
+.public-nav{display:flex;justify-content:center;gap:16px;margin:16px 0 0;font-size:12px}.public-nav a{color:#dacba9;text-underline-offset:3px}
+</style></head><body><main><header><div><small>小倉百人一首</small><h1>歌あそび <span class="version">v0.18</span></h1></div><div class="stats"><span id="round">1 / 100</span><span>連続 <b id="streak">0</b></span></div></header><div class="progress"><i id="bar"></i></div><div class="playfield"><section class="board" id="board" aria-label="下の句の取り札"></section><section class="question" id="question"><div class="eyebrow">上 の 句</div><div id="upper"></div><noscript>このゲームはJavaScriptが必要です。Safariなどのブラウザで開いてください。</noscript></section></div><div id="reading"></div><div class="result" id="result" aria-live="polite">上の句に続く札を取ってください。</div><div class="actions"><button id="hint">ヒント</button><button id="voice">読み上げ</button><button id="stop">ここでやめる</button><button id="next" class="next" disabled>次の歌へ ›</button></div><div class="settings"><label>札の枚数 <select id="count"><option value="3">3枚</option><option value="5">5枚</option><option value="6" selected>6枚</option></select></label><button id="reset">最初から</button></div><p class="note">100首収録／歌の確認：<a href="https://www.bunkanet.jp/manabi/hyakunin-isshu-karuta/element/">文化ネット</a>　※読み上げは端末の合成音声です。</p><nav class="public-nav" aria-label="サイト案内"><a href="/games/">学ぶ・遊ぶへ戻る</a><a href="/">Kussoonトップへ</a></nav></main><script>
+const raw=`1|秋の田の かりほの庵の 苫をあらみ|あきのたの かりおのいおの とまをあらみ|わがころもでは つゆにぬれつつ|天智天皇
+2|春過ぎて 夏来にけらし 白妙の|はるすぎて なつきにけらし しろたえの|ころもほすてふ あまのかぐやま|持統天皇
+3|あしびきの 山鳥の尾の しだり尾の|あしびきの やまどりのおの しだりおの|ながながしよを ひとりかもねむ|柿本人麻呂
+4|田子の浦に うち出でて見れば 白妙の|たごのうらに うちいでてみれば しろたえの|ふじのたかねに ゆきはふりつつ|山部赤人
+5|奥山に もみぢ踏み分け 鳴く鹿の|おくやまに もみじふみわけ なくしかの|こゑきくときぞ あきはかなしき|猿丸大夫
+6|かささぎの 渡せる橋に おく霜の|かささぎの わたせるはしに おくしもの|しろきをみれば よぞふけにける|中納言家持
+7|天の原 ふりさけ見れば 春日なる|あまのはら ふりさけみれば かすがなる|みかさのやまに いでしつきかも|阿倍仲麻呂
+8|わが庵は 都のたつみ しかぞ住む|わがいおわ みやこのたつみ しかぞすむ|よをうぢやまと ひとはいふなり|喜撰法師
+9|花の色は うつりにけりな いたづらに|はなのいろわ うつりにけりな いたずらに|わがみよにふる ながめせしまに|小野小町
+10|これやこの 行くも帰るも 別れては|これやこの ゆくもかえるも わかれてわ|しるもしらぬも あふさかのせき|蝉丸
+11|わたの原 八十島かけて 漕ぎ出でぬと|わたのはら やそしまかけて こぎいでぬと|ひとにはつげよ あまのつりぶね|参議篁
+12|天つ風 雲の通ひ路 吹きとぢよ|あまつかぜ くものかよいじ ふきとじよ|をとめのすがた しばしとどめむ|僧正遍昭
+13|筑波嶺の 峰より落つる みなの川|つくばねの みねよりおつる みなのがわ|こひぞつもりて ふちとなりぬる|陽成院
+14|みちのくの しのぶもぢずり 誰ゆゑに|みちのくの しのぶもじずり たれゆえに|みだれそめにし われならなくに|河原左大臣
+15|君がため 春の野に出でて 若菜つむ|きみがため はるののにいでて わかなつむ|わがころもでに ゆきはふりつつ|光孝天皇
+16|立ち別れ いなばの山の 峰に生ふる|たちわかれ いなばのやまの みねにおうる|まつとしきかば いまかへりこむ|中納言行平
+17|ちはやぶる 神代もきかず 竜田川|ちはやぶる かみよもきかず たつたがわ|からくれなゐに みづくくるとは|在原業平朝臣
+18|住の江の 岸に寄る波 よるさへや|すみのえの きしによるなみ よるさえや|ゆめのかよひぢ ひとめよくらむ|藤原敏行朝臣
+19|難波潟 短き蘆の ふしの間も|なにわがた みじかきあしの ふしのまも|あはでこのよを すぐしてよとや|伊勢
+20|わびぬれば 今はた同じ 難波なる|わびぬれば いまはたおなじ なにわなる|みをつくしても あはむとぞおもふ|元良親王
+21|今来むと いひしばかりに 長月の|いまこんと いいしばかりに ながつきの|ありあけのつきを まちいでつるかな|素性法師
+22|吹くからに 秋の草木の しをるれば|ふくからに あきのくさきの しおるれば|むべやまかぜを あらしといふらむ|文屋康秀
+23|月見れば 千々に物こそ 悲しけれ|つきみれば ちぢにものこそ かなしけれ|わがみひとつの あきにはあらねど|大江千里
+24|このたびは 幣もとりあへず 手向山|このたびわ ぬさもとりあえず たむけやま|もみぢのにしき かみのまにまに|菅家
+25|名にしおはば 逢坂山の さねかづら|なにしおわば おおさかやまの さねかずら|ひとにしられで くるよしもがな|三条右大臣
+26|小倉山 峰のもみぢ葉 心あらば|おぐらやま みねのもみじば こころあらば|いまひとたびの みゆきまたなむ|貞信公
+27|みかの原 わきて流るる いづみ川|みかのはら わきてながるる いずみがわ|いつみきとてか こひしかるらむ|中納言兼輔
+28|山里は 冬ぞ寂しさ まさりける|やまざとわ ふゆぞさびしさ まさりける|ひとめもくさも かれぬとおもへば|源宗于朝臣
+29|心あてに 折らばや折らむ 初霜の|こころあてに おらばやおらん はつしもの|おきまどはせる しらぎくのはな|凡河内躬恒
+30|有明の つれなく見えし 別れより|ありあけの つれなくみえし わかれより|あかつきばかり うきものはなし|壬生忠岑
+31|朝ぼらけ 有明の月と 見るまでに|あさぼらけ ありあけのつきと みるまでに|よしののさとに ふれるしらゆき|坂上是則
+32|山川に 風のかけたる しがらみは|やまがわに かぜのかけたる しがらみわ|ながれもあへぬ もみぢなりけり|春道列樹
+33|ひさかたの 光のどけき 春の日に|ひさかたの ひかりのどけき はるのひに|しづこころなく はなのちるらむ|紀友則
+34|誰をかも 知る人にせむ 高砂の|たれをかも しるひとにせん たかさごの|まつもむかしの ともならなくに|藤原興風
+35|人はいさ 心も知らず ふるさとは|ひとわいさ こころもしらず ふるさとわ|はなぞむかしの かににほひける|紀貫之
+36|夏の夜は まだ宵ながら 明けぬるを|なつのよわ まだよいながら あけぬるを|くものいづこに つきやどるらむ|清原深養父
+37|白露に 風の吹きしく 秋の野は|しらつゆに かぜのふきしく あきののわ|つらぬきとめぬ たまぞちりける|文屋朝康
+38|忘らるる 身をば思はず 誓ひてし|わすらるる みをばおもわず ちかいてし|ひとのいのちの をしくもあるかな|右近
+39|浅茅生の 小野の篠原 しのぶれど|あさじうの おののしのはら しのぶれど|あまりてなどか ひとのこひしき|参議等
+40|しのぶれど 色に出でにけり わが恋は|しのぶれど いろにいでにけり わがこいわ|ものやおもふと ひとのとふまで|平兼盛
+41|恋すてふ わが名はまだき 立ちにけり|こいすちょう わがなわまだき たちにけり|ひとしれずこそ おもひそめしか|壬生忠見
+42|契りきな かたみに袖を しぼりつつ|ちぎりきな かたみにそでを しぼりつつ|すゑのまつやま なみこさじとは|清原元輔
+43|逢ひ見ての 後の心に くらぶれば|あいみての のちのこころに くらぶれば|むかしはものを おもはざりけり|権中納言敦忠
+44|逢ふことの 絶えてしなくば なかなかに|おうことの たえてしなくば なかなかに|ひとをもみをも うらみざらまし|中納言朝忠
+45|あはれとも いふべき人は 思ほえで|あわれとも ゆうべきひとわ おもおえで|みのいたづらに なりぬべきかな|謙徳公
+46|由良の門を 渡る舟人 かぢを絶え|ゆらのとを わたるふなびと かじをたえ|ゆくへもしらぬ こひのみちかな|曽禰好忠
+47|八重葎 茂れる宿の さびしきに|やえむぐら しげれるやどの さびしきに|ひとこそみえね あきはきにけり|恵慶法師
+48|風をいたみ 岩うつ波の おのれのみ|かぜをいたみ いわうつなみの おのれのみ|くだけてものを おもふころかな|源重之
+49|みかきもり 衛士のたく火の 夜は燃え|みかきもり えじのたくひの よるわもえ|ひるはきえつつ ものをこそおもへ|大中臣能宣朝臣
+50|君がため 惜しからざりし 命さへ|きみがため おしからざりし いのちさえ|ながくもがなと おもひけるかな|藤原義孝
+51|かくとだに えやはいぶきの さしも草|かくとだに えやわいぶきの さしもぐさ|さしもしらじな もゆるおもひを|藤原実方朝臣
+52|明けぬれば 暮るるものとは 知りながら|あけぬれば くるるものとわ しりながら|なほうらめしき あさぼらけかな|藤原道信朝臣
+53|嘆きつつ ひとり寝る夜の 明くる間は|なげきつつ ひとりぬるよの あくるまわ|いかにひさしき ものとかはしる|右大将道綱母
+54|忘れじの 行く末までは かたければ|わすれじの ゆくすえまでわ かたければ|けふをかぎりの いのちともがな|儀同三司母
+55|滝の音は 絶えて久しく なりぬれど|たきのおとわ たえてひさしく なりぬれど|なこそながれて なほきこえけれ|大納言公任
+56|あらざらむ この世のほかの 思ひ出に|あらざらん このよのほかの おもいでに|いまひとたびの あふこともがな|和泉式部
+57|めぐり逢ひて 見しやそれとも わかぬ間に|めぐりあいて みしやそれとも わかぬまに|くもがくれにし よはのつきかな|紫式部
+58|有馬山 ゐなの笹原 風吹けば|ありまやま いなのささはら かぜふけば|いでそよひとを わすれやはする|大弐三位
+59|やすらはで 寝なましものを さ夜更けて|やすらわで ねなましものを さよふけて|かたぶくまでの つきをみしかな|赤染衛門
+60|大江山 いく野の道の 遠ければ|おおえやま いくののみちの とおければ|まだふみもみず あまのはしだて|小式部内侍
+61|いにしへの 奈良の都の 八重桜|いにしえの ならのみやこの やえざくら|けふここのへに にほひぬるかな|伊勢大輔
+62|夜をこめて 鳥のそら音は はかるとも|よおこめて とりのそらねわ はかるとも|よにあふさかの せきはゆるさじ|清少納言
+63|今はただ 思ひ絶えなむと ばかりを|いまわただ おもいたえなんと ばかりを|ひとづてならで いふよしもがな|左京大夫道雅
+64|朝ぼらけ 宇治の川霧 絶え絶えに|あさぼらけ うじのかわぎり たえだえに|あらはれわたる せぜのあじろぎ|権中納言定頼
+65|恨みわび ほさぬ袖だに あるものを|うらみわび ほさぬそでだに あるものを|こひにくちなむ なこそをしけれ|相模
+66|もろともに あはれと思へ 山桜|もろともに あわれとおもえ やまざくら|はなよりほかに しるひともなし|前大僧正行尊
+67|春の夜の 夢ばかりなる 手枕に|はるのよの ゆめばかりなる たまくらに|かひなくたたむ なこそをしけれ|周防内侍
+68|心にも あらでうき世に ながらへば|こころにも あらでうきよに ながらえば|こひしかるべき よはのつきかな|三条院
+69|嵐吹く 三室の山の もみぢ葉は|あらしふく みむろのやまの もみじばわ|たつたのかはの にしきなりけり|能因法師
+70|さびしさに 宿を立ち出でて ながむれば|さびしさに やどをたちいでて ながむれば|いづこもおなじ あきのゆふぐれ|良暹法師
+71|夕されば 門田の稲葉 おとづれて|ゆうされば かどたのいなば おとずれて|あしのまろやに あきかぜぞふく|大納言経信
+72|音に聞く 高師の浜の あだ波は|おとにきく たかしのはまの あだなみわ|かけじやそでの ぬれもこそすれ|祐子内親王家紀伊
+73|高砂の 尾上の桜 咲きにけり|たかさごの おのえのさくら さきにけり|とやまのかすみ たたずもあらなむ|権中納言匡房
+74|憂かりける 人を初瀬の 山おろしよ|うかりける ひとをはつせの やまおろしよ|はげしかれとは いのらぬものを|源俊頼朝臣
+75|契りおきし させもが露を 命にて|ちぎりおきし させもがつゆを いのちにて|あはれことしの あきもいぬめり|藤原基俊
+76|わたの原 漕ぎ出でて見れば 久方の|わたのはら こぎいでてみれば ひさかたの|くもゐにまがふ おきつしらなみ|法性寺入道前関白太政大臣
+77|瀬を早み 岩にせかるる 滝川の|せをはやみ いわにせかるる たきがわの|われてもすゑに あはむとぞおもふ|崇徳院
+78|淡路島 通ふ千鳥の 鳴く声に|あわじしま かようちどりの なくこえに|いくよねざめぬ すまのせきもり|源兼昌
+79|秋風に たなびく雲の 絶え間より|あきかぜに たなびくくもの たえまより|もれいづるつきの かげのさやけさ|左京大夫顕輔
+80|長からむ 心も知らず 黒髪の|ながからん こころもしらず くろかみの|みだれてけさは ものをこそおもへ|待賢門院堀河
+81|ほととぎす 鳴きつる方を ながむれば|ほととぎす なきつるかたを ながむれば|ただありあけの つきぞのこれる|後徳大寺左大臣
+82|思ひわび さても命は あるものを|おもいわび さてもいのちわ あるものを|うきにたへぬは なみだなりけり|道因法師
+83|世の中よ 道こそなけれ 思ひ入る|よのなかよ みちこそなけれ おもいいる|やまのおくにも しかぞなくなる|皇太后宮大夫俊成
+84|ながらへば またこのごろや しのばれむ|ながらえば またこのごろや しのばれん|うしとみしよぞ いまはこひしき|藤原清輔朝臣
+85|夜もすがら 物思ふころは 明けやらで|よもすがら ものおもうころわ あけやらで|ねやのひまさへ つれなかりけり|俊恵法師
+86|嘆けとて 月やは物を 思はする|なげけとて つきやわものを おもわする|かこちがほなる わがなみだかな|西行法師
+87|村雨の 露もまだ干ぬ 槙の葉に|むらさめの つゆもまだひぬ まきのはに|きりたちのぼる あきのゆふぐれ|寂蓮法師
+88|難波江の 蘆のかりねの ひとよゆゑ|なにわえの あしのかりねの ひとよゆえ|みをつくしてや こひわたるべき|皇嘉門院別当
+89|玉の緒よ 絶えなば絶えね ながらへば|たまのおよ たえなばたえね ながらえば|しのぶることの よはりもぞする|式子内親王
+90|見せばやな 雄島のあまの 袖だにも|みせばやな おじまのあまの そでだにも|ぬれにぞぬれし いろはかはらず|殷富門院大輔
+91|きりぎりす 鳴くや霜夜の さむしろに|きりぎりす なくやしもよの さむしろに|ころもかたしき ひとりかもねむ|後京極摂政前太政大臣
+92|わが袖は 潮干に見えぬ 沖の石の|わがそでわ しおひにみえぬ おきのいしの|ひとこそしらね かはくまもなし|二条院讃岐
+93|世の中は つねにもがもな 渚漕ぐ|よのなかわ つねにもがもな なぎさこぐ|あまのをぶねの つなでかなしも|鎌倉右大臣
+94|み吉野の 山の秋風 さ夜更けて|みよしのの やまのあきかぜ さよふけて|ふるさとさむく ころもうつなり|参議雅経
+95|おほけなく うき世の民に おほふかな|おおけなく うきよのたみに おおうかな|わがたつそまに すみぞめのそで|前大僧正慈円
+96|花さそふ 嵐の庭の 雪ならで|はなさそう あらしのにわの ゆきならで|ふりゆくものは わがみなりけり|入道前太政大臣
+97|来ぬ人を まつほの浦の 夕なぎに|こぬひとを まつほのうらの ゆうなぎに|やくやもしほの みもこがれつつ|権中納言定家
+98|風そよぐ 楢の小川の 夕暮れは|かぜそよぐ ならのおがわの ゆうぐれわ|みそぎぞなつの しるしなりけり|従二位家隆
+99|人もをし 人も恨めし あぢきなく|ひともおし ひともうらめし あじきなく|よをおもふゆゑに ものおもふみは|後鳥羽院
+100|百敷や 古き軒端の しのぶにも|ももしきや ふるきのきばの しのぶにも|なほあまりある むかしなりけり|順徳院`;
+const poems=raw.split('\n').map(x=>{let [id,upper,reading,lower,author]=x.split('|');return {id:+id,upper,reading,lower,author}});const $=id=>document.getElementById(id);const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};let queue,index,score,streak,best,missed,reviewMode=false,solved,assisted,wrong,question,finished=false,transitioning=false;const board=$('board'),questionPanel=$('question');const layouts={3:[[17,52],[83,52],[50,79]],5:[[17,36],[83,36],[50,57],[17,78],[83,78]],6:[[17,36],[83,36],[50,50],[17,68],[83,68],[50,83]]};
+function startRound(pool=poems,isReview=false){if(transitioning||!pool.length)return;if('speechSynthesis'in window)speechSynthesis.cancel();queue=shuffle(pool);index=score=streak=best=0;missed=[];reviewMode=isReview;finished=false;$('voice').disabled=false;$('stop').disabled=false;$('count').disabled=false;render()}
+function reset(){startRound()}
+function finishRound(){
+ if(transitioning||finished)return;
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ const attempted=index+(solved||wrong||assisted?1:0);
+ if(!solved&&(wrong||assisted))missed.push(question);
+ const retry=Array.from(new Map(missed.map(p=>[p.id,p])).values());
+ finished=true;questionPanel.hidden=true;$('reading').textContent='';
+ for(const id of ['hint','voice','stop','next','count'])$(id).disabled=true;
+ board.querySelectorAll('.tile').forEach(t=>t.disabled=true);
+ $('round').textContent=attempted+' / '+queue.length;
+ $('bar').style.width=(attempted/queue.length*100)+'%';
+ const panel=document.createElement('div');panel.className='summary';
+ const title=document.createElement('h2');title.textContent=reviewMode?'復習の成績':'おつかれさま';
+ const subtitle=document.createElement('small');subtitle.textContent='ヒントなし・一度で正解';
+ const total=document.createElement('b');total.textContent=score+' / '+attempted;
+ const detail=document.createElement('p');detail.textContent='正答率：'+(attempted?Math.round(score/attempted*100)+'%':'—')+'　最高連続正解：'+best;
+ const review=document.createElement('p');review.textContent='復習したい歌：'+retry.length+'首';
+ const again=document.createElement('button');again.className='restart';again.textContent='もう一度遊ぶ（100首）';again.onclick=reset;
+ const only=document.createElement('button');only.className='restart retry';only.textContent='間違えた句だけもう一度';only.disabled=!retry.length;only.onclick=()=>startRound(retry,true);
+ panel.append(title,subtitle,total,detail,review,only,again);board.append(panel);
+ $('result').textContent=attempted?'何度でも挑戦して、少しずつ覚えましょう。':'まだ解答した問題はありません。';
+}
+function lowerColumns(lower){
+ const chars=[...lower.replace(/\s/g,'')],lines=[];
+ let offset=0;
+ for(let i=0;i<3;i++){
+  const length=Math.ceil((chars.length-offset)/(3-i));
+  lines.push(chars.slice(offset,offset+length).join(''));offset+=length;
+ }
+ return lines;
+}
+
+/* v0.15: six independently swimming koi, extracted from the original pond artwork. */
+let pondLayer;
+const KOI_W=848,KOI_H=1000;
+const koiShapes=[
+ {p:[200,47,213,49,218,60,206,74,198,85,203,98,221,114,238,142,245,155,239,166,228,166,213,155,203,157,195,147,184,146,171,136,174,128,184,125,179,107,178,93,183,76,188,60],patch:[25,150],head:[240,159],tail:[200,53]},
+ {p:[651,142,665,147,680,164,676,176,658,192,648,206,645,222,632,228,625,239,607,246,584,252,568,249,561,241,568,230,579,219,581,206,590,201,597,209,615,194,632,184,645,175,650,162,642,149],patch:[0,157],head:[568,241],tail:[663,155]},
+ {p:[65,441,69,428,79,423,96,423,112,431,132,442,150,443,163,447,175,447,187,458,188,466,201,477,209,490,208,499,194,501,175,496,157,501,147,499,139,492,144,485,129,477,119,465,108,459,95,452,82,455,68,459],patch:[72,122],head:[204,494],tail:[77,438]},
+ {p:[744,490,752,486,764,493,768,505,761,519,746,532,721,544,710,553,698,570,686,581,682,594,667,588,649,597,631,596,626,587,631,571,641,561,639,548,650,538,671,538,687,527,711,524,731,516,741,505],patch:[-65,170],head:[632,590],tail:[754,496]},
+ {p:[143,704,153,708,153,717,145,728,128,740,129,753,120,765,112,763,111,754,100,764,87,775,81,787,83,798,94,808,108,808,115,817,108,822,91,818,77,806,66,793,58,775,61,760,71,743,82,730,95,722,118,712,133,709],patch:[130,-150],head:[149,713],tail:[103,815]},
+ {p:[578,786,586,782,599,785,614,794,629,805,648,810,662,811,675,820,674,829,687,842,706,854,727,858,744,850,759,847,762,858,753,870,738,881,722,885,705,879,686,872,665,868,651,863,640,876,632,874,619,858,608,850,595,861,587,857,581,845,586,827,580,815,576,799],patch:[-35,-115],head:[583,790],tail:[750,861]}
+];
+const koiWaypoints=[[190,130],[245,245],[166,468],[208,590],[115,749],[352,842],[650,830],[643,705],[693,547],[661,356],[620,206],[464,317],[418,640],[321,492],[521,466]];
+function koiCanvas(w=KOI_W,h=KOI_H){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function koiPath(ctx,p){ctx.beginPath();ctx.moveTo(p[0],p[1]);for(let j=2;j<p.length;j+=2)ctx.lineTo(p[j],p[j+1]);ctx.closePath()}
+function koiAngle(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+function koiTarget(fish){
+ const far=koiWaypoints.filter(([x,y])=>Math.hypot(x-fish.x,y-fish.y)>170);
+ const [x,y]=far[Math.floor(Math.random()*far.length)]||[KOI_W/2,KOI_H/2];
+ fish.tx=x+(Math.random()-.5)*60;fish.ty=y+(Math.random()-.5)*60;
+}
+function koiStep(fish,all,dt){
+ fish.turnIn-=dt;fish.burst=Math.max(0,fish.burst-dt);
+ if(fish.turnIn<=0){koiTarget(fish);fish.turnIn=5+Math.random()*9;fish.burst=1.1+Math.random()*.9}
+ if(Math.hypot(fish.tx-fish.x,fish.ty-fish.y)<38)koiTarget(fish);
+ let dx=fish.tx-fish.x,dy=fish.ty-fish.y;
+ const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+ for(const other of all){if(other===fish)continue;const ox=fish.x-other.x,oy=fish.y-other.y,d=Math.hypot(ox,oy);if(d>0&&d<105){const force=(105-d)/105*1.4;dx+=ox/d*force;dy+=oy/d*force}}
+ const edge=100;
+ if(fish.x<edge)dx+=(edge-fish.x)/edge*2;if(fish.x>KOI_W-edge)dx-=(fish.x-KOI_W+edge)/edge*2;
+ if(fish.y<edge)dy+=(edge-fish.y)/edge*2;if(fish.y>KOI_H-edge)dy-=(fish.y-KOI_H+edge)/edge*2;
+ const delta=koiAngle(Math.atan2(dy,dx)-fish.a),limit=(fish.burst>0?3.8:1.8)*dt;
+ fish.a+=Math.max(-limit,Math.min(limit,delta));fish.a=koiAngle(fish.a);
+ const speed=fish.speed*(fish.burst>0?1.55:1)*(1-.32*Math.min(1,Math.abs(delta)));
+ fish.x=Math.max(52,Math.min(KOI_W-52,fish.x+Math.cos(fish.a)*speed*dt));
+ fish.y=Math.max(52,Math.min(KOI_H-52,fish.y+Math.sin(fish.a)*speed*dt));
+ fish.phase+=dt*(fish.burst>0?14:8.5);
+}
+function makeKoiPond(){
+ const layer=document.createElement('div');layer.className='koi-pond';layer.setAttribute('aria-hidden','true');
+ const still=koiCanvas(),moving=koiCanvas();layer.append(still,moving);
+ const source=new Image();
+ source.onload=()=>{
+  try{
+   const src=koiCanvas(),sc=src.getContext('2d'),bc=still.getContext('2d'),mc=moving.getContext('2d');
+   if(!sc||!bc||!mc)return;
+   sc.drawImage(source,0,0,KOI_W,KOI_H);bc.drawImage(src,0,0);
+   const mask=koiCanvas(),mk=mask.getContext('2d'),patch=koiCanvas(),pc=patch.getContext('2d');
+   const fish=koiShapes.map((spec,i)=>{
+    const p=spec.p,x=(spec.head[0]+spec.tail[0])/2,y=(spec.head[1]+spec.tail[1])/2;
+    const a=Math.atan2(spec.head[1]-spec.tail[1],spec.head[0]-spec.tail[0]);
+    let radius=0;for(let j=0;j<p.length;j+=2)radius=Math.max(radius,Math.hypot(p[j]-x,p[j+1]-y));
+    const side=Math.ceil(radius*2+12),sprite=koiCanvas(side,side),st=sprite.getContext('2d');
+    st.translate(side/2,side/2);st.rotate(-a);st.translate(-x,-y);
+    koiPath(st,p);st.clip();st.drawImage(src,0,0);
+    // Feathered replacement water, sampled from the very same original image.
+    mk.clearRect(0,0,KOI_W,KOI_H);mk.save();mk.fillStyle='#fff';mk.strokeStyle='#fff';mk.lineWidth=20;mk.lineJoin='round';mk.shadowColor='#fff';mk.shadowBlur=12;koiPath(mk,p);mk.fill();mk.stroke();mk.restore();
+    pc.clearRect(0,0,KOI_W,KOI_H);pc.globalCompositeOperation='source-over';pc.drawImage(src,-spec.patch[0],-spec.patch[1]);pc.globalCompositeOperation='destination-in';pc.drawImage(mask,0,0);pc.globalCompositeOperation='source-over';bc.drawImage(patch,0,0);
+    const f={sprite,x,y,a,phase:i*1.9,speed:31+i*2.7,turnIn:3.5+i*1.3,burst:0};koiTarget(f);return f;
+   });
+   // The red and orange maple leaves sit above the fish, creating a submerged effect.
+   const foliage=koiCanvas(),fc=foliage.getContext('2d');
+   const pixels=bc.getImageData(0,0,KOI_W,KOI_H);
+   for(let i=0;i<pixels.data.length;i+=4){
+    const r=pixels.data[i],g=pixels.data[i+1],b=pixels.data[i+2];
+    const strength=Math.min(1,Math.max(0,(r-b-45)/55))*Math.min(1,Math.max(0,(r-g+20)/45));
+    pixels.data[i+3]=Math.round(225*strength);
+   }
+   fc.putImageData(pixels,0,0);
+   function paint(){
+    mc.clearRect(0,0,KOI_W,KOI_H);
+    for(const f of fish){
+     const half=f.sprite.width/2;
+     mc.save();mc.translate(f.x,f.y);mc.rotate(f.a+Math.sin(f.phase)*.035);mc.globalAlpha=.96;
+     // A small travelling wave bends the rear half of each cutout like a tail stroke.
+     const band=6;
+     for(let sx=0;sx<f.sprite.width;sx+=band){
+      const sw=Math.min(band+1,f.sprite.width-sx);
+      const weight=Math.max(0,(half-sx)/half);
+      const sway=Math.sin(f.phase+weight*2.4)*weight*weight*5;
+      mc.drawImage(f.sprite,sx,0,sw,f.sprite.height,sx-half,-half+sway,sw,f.sprite.height);
+     }
+     mc.restore();
+    }
+    mc.drawImage(foliage,0,0);
+   }
+   paint();layer.classList.add('ready');let last=0;
+   function frame(now){
+    requestAnimationFrame(frame);
+    if(document.hidden||motionReduced()){last=now;return}
+    if(last&&now-last<32)return;
+    const dt=last?Math.min(.075,(now-last)/1000):0;last=now;
+    for(const f of fish)koiStep(f,fish,dt);paint();
+   }
+   requestAnimationFrame(frame);
+  }catch(e){layer.classList.remove('ready');console.warn('Pond animation unavailable:',e)}
+ };
+ source.src='./karuta-autumn-pond.webp';
+ return layer;
+}
+function keepPond(){if(!pondLayer)pondLayer=makeKoiPond();return pondLayer}
+
+function addWaterGlints(){
+ const layer=document.createElement('div');
+ layer.className='water-glints';layer.setAttribute('aria-hidden','true');
+ const points=[[8,8],[21,10],[77,8],[91,15],[11,21],[27,21],[73,21],[90,25],[35,36],[65,37],[4,48],[96,49],[30,51],[70,51],[11,52],[88,54],[35,68],[65,69],[5,78],[95,80],[28,90],[72,90],[12,95],[48,96],[87,96],[53,35],[50,66],[80,57]];
+ points.forEach(([x,y],i)=>{
+  const glint=document.createElement('span');glint.className='water-glint';
+  const duration=4.8+(i%7)*.61,delay=-(i*2.37%duration);
+  glint.style.cssText=`left:${x}%;top:${y}%;--glint-size:${18+(i%5)*5}px;--glint-angle:${-25+(i%7)*8}deg;--glint-duration:${duration}s;--glint-delay:${delay}s`;
+  layer.append(glint);
+ });
+ board.append(layer);
+}
+function render(entering=false){solved=assisted=wrong=false;question=queue[index];$('round').textContent=`${index+1} / ${queue.length}`;$('streak').textContent=streak;$('bar').style.width=`${index/queue.length*100}%`;const upperParts=question.upper.split(' ');const longest=Math.max(...upperParts.map(s=>[...s].length));$('upper').style.setProperty('--longest',String(longest));questionPanel.style.setProperty('--longest',String(longest));$('upper').dataset.long=String(longest>=8);$('upper').replaceChildren(...upperParts.map(s=>{const d=document.createElement('div');d.textContent=s;return d}));$('reading').textContent='';$('result').textContent='上の句に続く札を取ってください。';$('next').disabled=true;$('next').textContent=index===queue.length-1?'結果を見る ›':'次の歌へ ›';$('hint').disabled=false;questionPanel.hidden=false;board.replaceChildren(keepPond());let count=+$('count').value;board.dataset.count=count;addWaterGlints();let choices=shuffle([question,...shuffle(poems.filter(p=>p.id!==question.id)).slice(0,count-1)]);choices.forEach((p,i)=>{let b=document.createElement('button');b.className='tile';b.dataset.id=p.id;b.setAttribute('aria-label',p.lower);let [x,y]=layouts[count][i];let angle=Math.random()*18-9;b.style.cssText=`left:${x+(Math.random()-.5)*1.6}%;top:${y+(Math.random()-.5)*1.5}%;--r:${angle}deg;--delay:${i*28}ms`;let paper=document.createElement('span');paper.className='paper';const lines=lowerColumns(p.lower);paper.style.setProperty('--linechars',String(Math.max(...lines.map(line=>[...line].length))));const group=document.createElement('span');group.className='lower-lines';for(const line of lines){let col=document.createElement('span');col.className='column';col.textContent=line;group.append(col)}paper.append(group);b.append(paper);b.onclick=()=>pick(p,b);board.append(b)});if(entering)animateIn();}
+
+function motionReduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function setSwapping(value){
+ transitioning=value;board.classList.toggle('swapping',value);
+ for(const id of ['hint','voice','stop','count','reset'])$(id).disabled=value||(id==='hint'&&solved);
+ if(value)$('next').disabled=true;
+}
+function spiral(tile,i,entering){
+ const x=parseFloat(tile.style.left),y=parseFloat(tile.style.top);
+ const aspect=board.clientWidth/Math.max(1,board.clientHeight)||1;
+ const dx=(x-50)*aspect,dy=y-50;
+ const angle=Math.atan2(dy,dx),radius=Math.hypot(dx,dy);
+ tile.style.setProperty('--x0',x+'%');tile.style.setProperty('--y0',y+'%');
+ [[65,.82],[145,.54],[220,.23]].forEach(([deg,scale],j)=>{
+  const a=angle+deg*Math.PI/180;
+  tile.style.setProperty('--x'+(j+1),(50+Math.cos(a)*radius*scale/aspect)+'%');
+  tile.style.setProperty('--y'+(j+1),(50+Math.sin(a)*radius*scale)+'%');
+ });
+ tile.style.setProperty('--swirl-delay',(i*16)+'ms');
+ tile.style.setProperty('--start-opacity',entering?'1':(tile.classList.contains('dim')?'.55':'1'));
+ tile.classList.add(entering?'swirl-in':'swirl-out');
+}
+function animateIn(){
+ const tiles=Array.from(board.querySelectorAll('.tile'));
+ if(motionReduced()){setSwapping(false);return}
+ setSwapping(true);
+ tiles.forEach((tile,i)=>spiral(tile,i,true));
+ setTimeout(()=>{tiles.forEach(tile=>tile.classList.remove('swirl-in'));setSwapping(false)},560+Math.max(0,tiles.length-1)*16+30);
+}
+function nextWithSwirl(){
+ if(motionReduced()){index++;render();return}
+ setSwapping(true);
+ const tiles=Array.from(board.querySelectorAll('.tile'));
+ tiles.forEach((tile,i)=>spiral(tile,i,false));
+ setTimeout(()=>{index++;render(true)},580+Math.max(0,tiles.length-1)*16+20);
+}
+
+function pick(p,b){if(transitioning||solved||finished||b.classList.contains('wrong'))return;if(p.id!==question.id){wrong=true;streak=0;$('streak').textContent=0;b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;setTimeout(()=>{b.classList.add('dim')},350);$('result').textContent='惜しい！ もう一度探してみましょう。';return}solved=true;if(!wrong&&!assisted){score++;streak++;best=Math.max(best,streak)}else{missed.push(question);streak=0}$('streak').textContent=streak;board.querySelectorAll('.tile').forEach(t=>{t.disabled=true;if(t!==b)t.classList.add('dim')});b.classList.add('good');for(let i=0;i<16;i++){let s=document.createElement('span');s.className='petal';s.textContent=i%3?'✧':'❋';let a=i/16*Math.PI*2,r=50+Math.random()*100;s.style.cssText=`left:${b.style.left};top:${b.style.top};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px`;board.append(s);setTimeout(()=>s.remove(),850)}$('result').replaceChildren();let title=document.createElement('strong');title.textContent=wrong||assisted?'取れました！':'正解！'+(streak>1?` ${streak}連続！`:'');let answer=document.createElement('span');answer.className='answer';answer.textContent=question.lower+'　— '+question.author;$('result').append(title,answer);$('hint').disabled=true;$('next').disabled=false;$('bar').style.width=`${(index+1)/queue.length*100}%`}
+$('hint').onclick=()=>{if(transitioning||solved||finished)return;assisted=true;let start=question.lower.replace(/ /g,'').slice(0,3);$('reading').textContent=question.reading;$('result').textContent=`ヒント：下の句は「${start}…」`};$('voice').onclick=()=>{if(transitioning)return;if(!('speechSynthesis'in window)){if(!solved)$('reading').textContent=question.reading;return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(question.reading);u.lang='ja-JP';u.rate=.75;speechSynthesis.speak(u)};$('next').onclick=()=>{if(transitioning||!solved||finished)return;if('speechSynthesis'in window)speechSynthesis.cancel();if(index+1<queue.length){nextWithSwirl()}else{finishRound()}};$('stop').onclick=finishRound;$('reset').onclick=()=>{if(transitioning)return;if(!finished&&(index>0||solved||wrong||assisted)&&!window.confirm('ここまでの成績が消えます。最初からやり直しますか？'))return;reset()};$('count').onchange=()=>{if(!transitioning&&!solved&&!finished){if(wrong||assisted){$('count').value=board.dataset.count;return}render()} };reset();
+</script><script defer src="/common/site-footer.js"></script></body></html>
