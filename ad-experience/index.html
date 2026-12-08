@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://kussoon.com/games/ad-experience/">
-<meta name="description" content="広告の表示形式23種類を、架空の広告を使って安全に疑似体験するKussoonの体験型学習ページ。">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="わずらわしい広告と紛らわしい広告47種類を、架空の広告を使って安全に疑似体験するKussoonの体験型学習ページ。">
 <meta name="theme-color" content="#edf4f9">
-<title>わずらわしい広告 23種類の疑似体験｜Kussoon</title>
+<title>わずらわしい広告・紛らわしい広告 47種類の疑似体験｜Kussoon</title>
 <style>
 :root{color-scheme:light;--ink:#263849;--muted:#566a7b;--blue:#245b82;--border:#d4e2ec;--page:#f3f7fa;--ad:#fff0c8;--accent:#a85b18}
 *{box-sizing:border-box}
@@ -19,7 +20,9 @@ button:disabled{opacity:.53;cursor:default}
 a{color:#1e6594}
 main{max-width:1020px;margin:auto;padding:16px 14px 32px}
 .topline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;font-size:.85rem}
-.version{font-size:.73rem;color:#536a7c;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:white}
+.title-row{display:flex;align-items:center;gap:10px;margin:13px 0 8px}
+.title-row h1{flex:1;min-width:0;margin:0}
+.version{flex:none;white-space:nowrap;font-size:.73rem;color:#536a7c;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:white}
 h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color:#1d3d56}
 .lead{margin:0 0 12px}
 .notice{margin:12px 0;padding:10px 13px;border:1px solid #d9bc8e;border-radius:9px;background:#fffaef;font-size:.85rem;color:#6d491d}
@@ -174,9 +177,35 @@ h1{font-size:clamp(1.55rem,4vw,2.25rem);line-height:1.35;margin:13px 0 8px;color
 .sources{margin-top:16px;color:#54677a;font-size:.82rem}
 .sources p{margin:7px 0}
 footer{margin-top:24px;padding:15px 0;border-top:1px solid var(--border);text-align:center;font-size:.79rem;color:#607487}
-@media(min-width:768px) and (hover:hover) and (pointer:fine){main{padding-top:28px}.topline{margin-bottom:18px}h1{margin:0 0 18px}.lead{line-height:1.85;margin:0 0 22px}.notice{margin:0 0 24px;padding:15px 18px;line-height:1.85}}
-@media(max-width:540px){main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
+@media(min-width:768px) and (hover:hover) and (pointer:fine){main{padding-top:28px}.topline{margin-bottom:18px}.title-row{margin:0 0 18px}.lead{line-height:1.85;margin:0 0 22px}.notice{margin:0 0 24px;padding:15px 18px;line-height:1.85}}
+@media(max-width:540px){.title-row{gap:6px;align-items:flex-start}.title-row .version{font-size:.68rem;padding:3px 6px;margin-top:4px}main{padding:10px 9px 26px}.panel{padding:10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:5px}.control{padding:7px 10px}.experience-controls{gap:4px}.experience-controls .control{padding-inline:clamp(4px,1.5vw,10px);font-size:clamp(.75rem,3.6vw,.9rem)}.simulation{padding:8px 6px}.shell.pc .screen{height:clamp(240px,58vh,365px)}.article-block{padding:13px}.video .screen{aspect-ratio:4/3}.topline{font-size:.78rem}.ad .close{min-width:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.group-caption{margin:0 0 6px;color:var(--muted);font-size:.8rem;font-weight:700}
+.lesson-demo{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.lesson-intro{margin:auto;padding:18px;text-align:center;color:var(--muted)}
+.lesson-area{flex:1;min-height:0;overflow:auto;padding:12px;overscroll-behavior:contain}
+.lesson-page h3{font-size:1.05rem;margin:0 0 6px}.lesson-page p{font-size:.84rem;margin:8px 0}
+.lesson-article-section{margin-top:16px}
+.lesson-sample{position:relative;border:3px solid #000;background:#f5f8fa;border-radius:8px;padding:12px;margin:10px 0;text-align:center}
+.lesson-sample small{display:block;color:#516778;font-size:.7rem;margin-bottom:6px}
+.lesson-sample h4{margin:4px 0;font-size:1rem;line-height:1.4}
+.lesson-action{border:1px solid #47718c;border-radius:6px;padding:7px 12px;background:white;font-size:.84rem;font-weight:700;min-height:38px}
+.lesson-action{background:#325e79;color:white;max-width:100%}
+.lesson-textlink{border:0;background:none;color:#1766a1;text-decoration:underline;font-weight:700;padding:4px 1px;font-size:inherit}
+.lesson-body,.lesson-inline,.lesson-related,.lesson-search,.lesson-news{text-align:left;background:white}
+.lesson-inline{padding:8px}
+.lesson-x{position:absolute;top:4px;right:4px;border:1px solid #adbcc9;border-radius:4px;background:white;min-height:34px;min-width:34px;font-weight:bold}
+.lesson-close{padding-right:44px}
+.lesson-video{height:62px;background:linear-gradient(#b7ddeb 55%,#a2c69c 55%);border-radius:5px;margin-bottom:8px}
+.lesson-symbol{font-size:1.6rem;line-height:1.3;color:#755521}
+.lesson-warning{background:#fff7e9}
+.lesson-disclaimer{color:#536b7b;font-size:.75rem!important}
+.lesson-result{background:#e9f4ec;border:1px solid #96c0a2;border-radius:8px;padding:10px;font-size:.84rem;margin:8px 0}
+.lesson-result p{margin:4px 0}
+.lesson-popup{position:relative;width:100%;max-width:420px;min-height:48%;max-height:90%;overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:48px 18px 24px;border:4px solid #000;border-radius:9px;background:#fff0c8;color:#263849;text-align:center;box-shadow:0 7px 25px #0004}
+.lesson-popup p{margin:0;font-size:clamp(1.05rem,4.5vw,1.3rem);font-weight:800;line-height:1.65;overflow-wrap:anywhere}
+.lesson-popup small{font-size:.76rem;color:#785724;font-weight:bold}
+.lesson-popup .lesson-x{top:6px;right:6px;min-width:44px;min-height:44px;font-size:1.3rem}
 </style>
 <script>
 window.kussoonUmamiBeforeSend=function(type,payload){
@@ -187,16 +216,24 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 <script defer src="/common/site-footer.js"></script>
 </head>
 <body><main>
-<div class="topline"><a href="/games/">← 学ぶ・遊ぶへ戻る</a><span class="version">v1.1</span></div>
-<h1>わずらわしい広告 23種類の疑似体験</h1>
-<p class="lead"><a href="https://www.betterads.org/standards/">Better Ads Standards</a>のページを見て、具体的にどのような広告を我々は不快に思うのかを視覚的に体験できるようにしてみたいと思い、このページを作りました。</p>
-<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。「音声が出ている設定です」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。</div>
+<div class="topline"><a href="/games/">← 学ぶ・遊ぶへ戻る</a></div>
+<div class="title-row"><h1>わずらわしい広告・紛らわしい広告 47種類の疑似体験</h1><span class="version">v1.10</span></div>
+<p class="lead"><a href="https://www.betterads.org/standards/">Better Ads Standards</a>のページを見て、具体的にどのような広告を我々は不快に思うのかを視覚的に体験できるようにしてみたいと思い、このページを作りました。<br>さらに、広告ではないものに見せかけた紛らわしい表示も取り上げます。</p>
+<div class="notice"><strong>これは広告の疑似体験です。</strong> 架空の広告だけを表示し、広告先への移動・購入・音声再生はありません。「音声が出ている設定です」と表示される場合も実際は無音です。いつでも「やめる」で終了できます。追加の例はすべて架空の教材で、端末の異常・実際の通知・認証とは無関係です。入力や外部への移動はありません。</div>
 <section class="panel" aria-label="広告疑似体験">
+  <p class="group-caption">閲覧を妨げる広告（Better Ads Standardsに基づく23種類）</p>
   <div class="tabs" id="tabs" aria-label="閲覧環境">
     <button class="tab" type="button" data-group="0" aria-pressed="true">PCのWeb<small>6種類</small></button>
     <button class="tab" type="button" data-group="1" aria-pressed="false">スマホのWeb<small>10種類</small></button>
     <button class="tab" type="button" data-group="2" aria-pressed="false">短い動画<small>3種類</small></button>
     <button class="tab" type="button" data-group="3" aria-pressed="false">スマホアプリ<small>4種類</small></button>
+  </div>
+  <p class="group-caption">紛らわしい広告・詐欺的な誘導（Kussoon独自の24種類）</p>
+  <div class="tabs" aria-label="偽装の種類">
+    <button class="tab" type="button" data-group="4" aria-pressed="false">操作ボタンに偽装<small>5種類</small></button>
+    <button class="tab" type="button" data-group="5" aria-pressed="false">コンテンツに偽装<small>5種類</small></button>
+    <button class="tab" type="button" data-group="6" aria-pressed="false">警告・通知に偽装<small>9種類</small></button>
+    <button class="tab" type="button" data-group="7" aria-pressed="false">認証・確認画面に偽装<small>5種類</small></button>
   </div>
   <div class="selector">
     <span class="selector-label" id="typeLabel">広告の種類</span><span id="count"></span>
@@ -225,7 +262,7 @@ window.kussoonUmamiBeforeSend=function(type,payload){
 </section>
 <section class="sources">
   <p><strong>参考資料：</strong> <a href="https://www.betterads.org/standards/" target="_blank" rel="noopener noreferrer">Coalition for Better Ads（Better Ads Standards）</a>。2026年12月2日配信の<a href="https://news.yahoo.co.jp/articles/700eb03f79d0485e49f3fee33ffa0f67e34ed00d" target="_blank" rel="noopener noreferrer">Web担当者Forumの記事（Yahoo!ニュース）</a>も参照しました。</p>
-  <p>サイズ、表示位置、タイミングを理解するための教育用シミュレーションです。基準に該当しない広告がすべて快適という意味ではありません。</p>
+  <p>サイズ、表示位置、タイミングを理解するための教育用シミュレーションです。基準に該当しない広告がすべて快適という意味ではありません。24〜47はKussoon独自の教育用分類で、Better Ads Standardsの追加項目ではありません。広告だけでなく詐欺的な誘導の例も含みます。</p>
 </section>
 <footer><small>© 2026 Kussoon</small></footer>
 </main>
@@ -262,10 +299,16 @@ const groups=[
     ['appVideo','割り込み型動画インタースティシャル広告','プレイ中に全画面の動画広告が始まります。',''],
     ['appUnskip','スキップできない割り込み型動画広告','ゲームの操作中に広告が割り込み、最後まで飛ばせません。',''],
     ['appLaunch','アプリ起動時の動画インタースティシャル広告','アプリを起動しようとすると、起動画面より先に動画広告が出ます。','']
-  ]}
+  ]},
+  {device:'phone',items:[["fakeNext","偽の「次に進む」ボタン","次の記事へ進む操作と広告の誘導が紛らわしい。",""],["fakeDownload","偽のダウンロードボタン","資料の取得ボタンと広告を取り違えやすい。",""],["fakeClose","偽の閉じるボタン","閉じるための×印に見えても広告に誘導される場合がある。",""],["fakePlay","偽の動画再生ボタン","動画の再生と広告の誘導を取り違えやすい。",""],["fakePage","偽のページ切り替え","記事一覧のページ番号や矢印に見える広告。",""]]},
+  {device:'phone',items:[["fakeBody","本文偽装型広告","読み物の一部に見える広告。",""],["fakeInline","本文埋め込み型広告リンク","文章の中のリンクが無関係な商品広告につながる例。",""],["fakeRelated","関連記事偽装型広告","関連記事に見えるが、無関係な通販ページへの誘導である例。",""],["fakeSearch","偽の検索結果","検索結果らしく見える広告と目的の結果が紛らわしい。",""],["fakeNews","偽のニュース記事","記事形式を装った宣伝を報道と取り違える例。",""]]},
+  {device:'phone',items:[["fakeVirus","偽のウイルス感染警告","端末の異常を装って不安をあおる。",""],["fakeStorage","偽のストレージ容量警告","端末の空き容量不足を装う。",""],["fakeUpdate","偽のシステム更新通知","ブラウザやOSの更新案内を装う。",""],["fakeBattery","偽の端末故障警告","バッテリーの異常などを装う。",""],["fakePrize","偽の当選通知","当選したように見せる宣伝。",""],["fakeMessage","偽の通知・メッセージ","未読通知のように見せる広告。",""],["fakeDelivery","偽の宅配便通知","荷物の配送状況に見える誘導。",""],["fakeChat","偽のチャット画面","誰かからの連絡を装う。",""],["fakeOfficial","偽の公的機関からの通知","公的なお知らせに見せた誘導。",""]]},
+  {device:'phone',items:[["fakeCookie","偽のCookie同意画面","同意画面と広告を取り違える例。",""],["fakeAge","偽の年齢確認画面","記事を読むための年齢確認に見せる。",""],["fakeRobot","偽のロボット認証","人間であることの確認に見せる。",""],["fakeLoading","偽の読み込み画面","記事の読み込みに必要な操作に見せる。",""],["fakeLogin","偽のログイン画面","ログインが必要であるように見せる。",""]]}
 ];
 const choices=groups.flatMap((group,g)=>group.items.map((item,i)=>({g,i,item})));
-const groupLabels=['PC Web','スマホWeb','短い動画','スマホアプリ'];
+const groupLabels=["PC Web","スマホWeb","短い動画","スマホアプリ","操作ボタンに偽装","コンテンツに偽装","警告・通知に偽装","認証・確認画面に偽装"];
+const deceptiveExamples={"fakeNext":{"style":"next","label":"次に進む","feedback":"これは、本文の続きと見せかけて別の広告を表示させるボタンです"},"fakeDownload":{"style":"download","label":"ダウンロード","feedback":"これは、ダウンロードボタンと見せかけて、目的の資料とは無関係な広告へ誘導するボタンです。"},"fakeClose":{"style":"close","label":"×","feedback":"これは、広告を閉じるための×印に見せかけて、別の広告へ誘導するボタンです。"},"fakePlay":{"style":"play","label":"▶ 再生","feedback":"これは、動画の再生ボタンと見せかけて、動画ではなく広告へ誘導するボタンです。"},"fakePage":{"style":"page","label":"2 ›","feedback":"これは、記事一覧のページ番号や矢印に見せかけて、別の広告へ誘導するボタンです。"},"fakeBody":{"style":"body","label":"続きの説明を見る","feedback":"これは、記事の本文に見せかけた商品やサービスの広告です。"},"fakeInline":{"style":"inline","label":"散歩に便利な持ち物","feedback":"これは、本文の補足情報へのリンクに見せかけて、無関係な商品広告へ誘導するリンクです。"},"fakeRelated":{"style":"related","label":"海辺の散歩で見つけたもの","feedback":"これは、関連記事の紹介に見せかけて、無関係な商品販売サイトへ誘導する広告です。"},"fakeSearch":{"style":"search","label":"海辺の公園ガイド","feedback":"これは、目的の情報を探した検索結果に見せかけて、広告へ誘導する表示です。"},"fakeNews":{"style":"news","label":"暮らしの新情報を読む","feedback":"これは、報道機関のニュース記事に見せかけて、商品やサービスの宣伝へ誘導する広告です。"},"fakeVirus":{"style":"warning","label":"ウイルスに感染しています","feedback":"これは、端末がウイルスに感染したと思わせ、不安を利用して操作を誘導する偽の警告です。実際に端末を検査していません。"},"fakeStorage":{"style":"warning","label":"容量が足りません","feedback":"これは、端末の空き容量が不足したと思わせ、不要な操作やアプリの導入へ誘導する偽の警告です。実際の空き容量とは無関係です。"},"fakeUpdate":{"style":"notice","label":"更新が必要です","feedback":"これは、端末やブラウザの更新通知に見せかけて、不要なソフトウェアやアプリをインストールさせようとする偽の通知です。"},"fakeBattery":{"style":"warning","label":"バッテリーに異常があります","feedback":"これは、端末が故障していると思わせ、不安を利用して修復ソフトの購入などへ誘導する偽の警告です。"},"fakePrize":{"style":"notice","label":"景品が当選しました","feedback":"これは、景品などが当選したと思わせ、商品購入や個人情報の入力へ誘導する偽の通知です。"},"fakeMessage":{"style":"notice","label":"未読メッセージ 3件","feedback":"これは、未読の通知やメッセージがあるように見せかけて、別のサイトへ誘導する偽の通知です。"},"fakeDelivery":{"style":"notice","label":"お荷物についてのお知らせ","feedback":"これは、荷物の配達に関する通知に見せかけて、偽の配送確認サイトなどへ誘導するものです。"},"fakeChat":{"style":"chat","label":"新しいメッセージ","feedback":"これは、誰かから話しかけられているように見せかけて、別のサイトやサービスへ誘導するものです。"},"fakeOfficial":{"style":"notice","label":"重要なお知らせ","feedback":"これは、公的機関からの正式な通知に見せかけて、その信用を利用し、金銭の支払いや個人情報の入力へ誘導するものです。"},"fakeCookie":{"style":"confirm","label":"Cookieの利用確認","feedback":"これは、ウェブサイトのCookie利用確認画面に見せかけて、広告の表示など意図しない操作へ誘導するものです。"},"fakeAge":{"style":"confirm","label":"年齢の確認","feedback":"これは、閲覧に必要な年齢確認画面に見せかけて、別のサイトやサービスへ誘導するものです。"},"fakeRobot":{"style":"confirm","label":"ロボットではないことの確認","feedback":"これは、人間であることを確認する認証画面に見せかけて、不要な操作や通知の許可などへ誘導するものです。"},"fakeLoading":{"style":"loading","label":"読み込み中…","feedback":"これは、ページの読み込みを完了させるために必要な操作と見せかけて、別の広告やサイトへ誘導するものです。"},"fakeLogin":{"style":"confirm","label":"ログインの確認","feedback":"これは、正規のログイン画面に見せかけて、IDやパスワードなどを取得しようとするものです。"}};
+const popupExampleKeys=new Set(Object.keys(deceptiveExamples));
 const choiceTitle=n=>(n+1)+'. '+choices[n].item[1]+'【'+groupLabels[choices[n].g]+'】';
 const $=id=>document.getElementById(id);
 const screen=$('screen'),shell=$('shell'),select=$('type'),status=$('status'),densityInfo=$('densityInfo');
@@ -324,8 +367,8 @@ function refresh(){
   selectedIndex=offset+i;closeOptions();$('typeValue').textContent=choiceTitle(selectedIndex);select.title=choiceTitle(selectedIndex);
   optionNodes.forEach((node,index)=>node.setAttribute('aria-selected',String(index===selectedIndex)));const item=current();
   $('headingText').textContent=choiceTitle(offset+i);$('description').textContent=item[2];$('rule').textContent=item[3];$('rule').hidden=!item[3];$('noAudio').hidden=mode()!=='sound';
-  $('count').textContent=(offset+i+1)+' / 23';
-  $('prev').disabled=g===0&&i===0;$('next').disabled=g===3&&i===groups[3].items.length-1;
+  $('count').textContent=(offset+i+1)+' / '+choices.length;
+  $('prev').disabled=g===0&&i===0;$('next').disabled=g===groups.length-1&&i===groups[g].items.length-1;
   shell.className='shell '+groups[g].device;
   $('address').textContent=g===2?'動画プレイヤー（疑似）':g===3?'スマホアプリ（疑似）':'おでかけ日和（架空サイト）';
   $('start').disabled=false;
@@ -541,11 +584,79 @@ function appBase(active,launch=false){
   }
   app.append(title,goal,tiles,score);screen.append(app);
 }
-function renderReady(){if(g===2)videoBase(false);else if(g===3)appBase(false,mode()==='appLaunch');else article({nextLink:false})}
+function deceptiveReady(){
+  const panel=el('div','lesson-demo');
+  panel.append(el('div','lesson-intro','「体験を開始」を押すと、紛らわしい表示の例を見られます。'));
+  screen.append(panel);
+}
+function deceptiveStart(){
+  const data=deceptiveExamples[mode()];
+  if(!data)return;
+  const panel=el('div','lesson-demo');
+  const area=el('div','lesson-area');
+  const page=el('div','lesson-page');
+  const title=el('h3','','海辺の公園を歩く');
+  const paragraph=el('p','','休日に海辺の公園へ。水辺を歩いて、小さな発見を楽しみました。');
+  const sample=el('div','lesson-sample lesson-'+data.style);
+  const result=el('div','lesson-result');result.hidden=true;result.setAttribute('role','status');
+  const usePopup=popupExampleKeys.has(mode());
+  const action=(label,cls)=>{
+    const b=button(label,cls,()=>{if(usePopup)showExplanationPopup(b);else reveal(false)});
+    return b;
+  };
+  function showExplanationPopup(trigger){
+    const banner=el('div','lesson-popup');
+    banner.setAttribute('role','dialog');banner.setAttribute('aria-modal','true');banner.setAttribute('aria-label','偽装広告の疑似体験');
+    const close=button('×','lesson-x',()=>{removeOverlay(over);trigger.focus({preventScroll:true});setStatus('説明バナーを閉じました。')});
+    close.setAttribute('aria-label','説明バナーを閉じる');
+    banner.append(close,el('small','','偽装の疑似体験'),el('p','',data.feedback));
+    const over=overlayWith(banner);
+    close.focus({preventScroll:true});
+    setStatus(data.feedback);
+  }
+  function reveal(avoided){
+    result.hidden=false;
+    result.replaceChildren(el('strong','',avoided?'広告を押さずに確認しました':'これは紛らわしい誘導の例です'),el('p','',data.feedback),el('p','','実際の移動・認証・端末操作は行っていません。'));
+    setStatus(data.feedback);
+    result.scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  page.append(title,paragraph);
+  if(data.style==='next'||data.style==='download'||data.style==='page'){
+    sample.append(el('small','','サンプル表示'),action(data.label,'lesson-action'));
+    page.append(el('p','','記事の続きや資料を探している場面です。'),sample);
+  }else if(data.style==='close'){
+    sample.append(el('small','','広告表示の例'),el('p','','架空のカフェの紹介'),action(data.label,'lesson-x'));
+    page.append(sample);
+  }else if(data.style==='play'){
+    sample.append(el('div','lesson-video'),action(data.label,'lesson-action'));
+    page.append(sample);
+  }else if(data.style==='inline'){
+    const p=el('p','','公園へ行く前に、');p.append(action(data.label,'lesson-textlink'),document.createTextNode('を確認しました。'));sample.append(p);page.append(sample);
+  }else if(['body','related','search','news'].includes(data.style)){
+    const heading={body:'散歩の準備',related:'関連記事',search:'検索結果の例',news:'暮らしのニュース（架空）'}[data.style];
+    sample.append(el('small','',heading),el('p','','読み物や情報のように見える表示の例。'),action(data.label,'lesson-textlink'));page.append(sample);
+  }else{
+    const icon={warning:'⚠',notice:'ⓘ',chat:'…',confirm:'✓',loading:'◌'}[data.style]||'ⓘ';
+    sample.append(el('div','lesson-symbol',icon),el('h4','',data.label),el('p','lesson-disclaimer','模擬画面・実際の端末情報ではありません。'),action('表示の内容を確認（疑似）','lesson-action'));
+    page.append(sample);
+  }
+  const continuation=el('section','lesson-continuation');
+  continuation.append(el('p','',paragraphs[0][2]));
+  paragraphs.slice(1).forEach(([heading,...body])=>{
+    const section=el('section','lesson-article-section');
+    section.append(el('h3','',heading),...body.map(t=>el('p','',t)));
+    continuation.append(section);
+  });
+  page.append(continuation);
+  area.append(page,result);panel.append(area);screen.append(panel);
+  setStatus('架空の表示を押すと、その偽装方法の説明が表示されます。');
+}
+function renderReady(){if(g>=4){deceptiveReady();return}if(g===2)videoBase(false);else if(g===3)appBase(false,mode()==='appLaunch');else article({nextLink:false})}
 function start(){
   clearRun();running=true;$('start').disabled=true;
   if(g===2){videoBase(true);setStatus('本編の再生ボタンを押してください。')}
   else if(g===3){appBase(true,mode()==='appLaunch');setStatus(mode()==='appLaunch'?'アプリアイコンを押してください。':'ゲームのマスを押してください。')}
+  else if(g>=4)deceptiveStart();
   else webStart();
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setGroup(Number(b.dataset.group))));
