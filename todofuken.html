@@ -260,6 +260,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
         data-domains="kussoon.com,www.kussoon.com"
         data-exclude-search="true" data-exclude-hash="true"
         data-before-send="kussoonUmamiBeforeSend"></script>
+<style>svg [role="button"]:focus-visible{outline:3px solid #005fcc;outline-offset:2px}</style>
 </head>
 <body>
 <!-- 都道府県を地図で覚える Ver.4.7.44 -->
@@ -908,10 +909,18 @@ function openQuiz1(){
   if(!quizSvg){
     quizSvg=document.getElementById("japanSvg").cloneNode(true);
     quizSvg.id="quizSvg";
+    quizSvg.setAttribute("role","group");
+    quizSvg.setAttribute("aria-label","場所当てクイズの回答地図");
     quizSvg.querySelectorAll(".pref-name").forEach(x=>x.remove());
     quizViewport.appendChild(quizSvg);
     quizPrefs=[...quizSvg.querySelectorAll(".prefecture")];
-    quizPrefs.forEach(g=>g.addEventListener("click",()=>qTap(g)));
+    quizPrefs.forEach((g,index)=>{
+      g.setAttribute("tabindex","0");
+      g.setAttribute("role","button");
+      g.setAttribute("aria-label",`地図の区域 ${index+1}`);
+      g.addEventListener("keydown",event=>{if(event.key!=='Enter'&&event.key!==' ')return;event.preventDefault();event.stopPropagation();if(event.repeat)return;qTap(g);});
+      g.addEventListener("click",()=>qTap(g));
+    });
   }
   const codes=STUDY_SETS[selected];
   qFit(codes); startQuiz(codes,false);

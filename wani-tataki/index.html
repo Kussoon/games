@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="description" content="丘から現れるワニをタップして得点を競う、スマートフォン向けのワニたたきゲームです。"><meta name="theme-color" content="#70bc3e"><link rel="canonical" href="https://kussoon.com/games/wani-tataki/"><title>ワニたたき｜Kussoon 学ぶ・遊ぶ v31</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="丘から現れるワニをタップして得点を競う、スマートフォン向けのワニたたきゲームです。"><meta name="theme-color" content="#70bc3e"><link rel="canonical" href="https://kussoon.com/games/wani-tataki/"><title>ワニたたき｜Kussoon 学ぶ・遊ぶ v31</title>
 <style>
 :root{--grass:#70bc3e;--dark:#3d852e;--yellow:#ffdb42;--ink:#233317}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -297,7 +297,7 @@ window.kussoonUmamiBeforeSend = function (type, payload) {
  <path d="M195 10q-6 8-7 15m6 94q4 11-7 20m0 55q7 10 9 14m-2 62q-1 8-6 11m-2 49q5 8 4 13" fill="none" stroke="#f0d490" stroke-width="2" stroke-linecap="round"/>
  </svg>
 </section><footer><button id="start" type="button">スタート</button><button id="pause" type="button" disabled aria-label="一時停止" title="一時停止"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M6 4h3v12H6zm5 0h3v12h-3z" fill="currentColor"/></svg></button><button id="reset" type="button">リセット</button></footer><nav class="page-links" aria-label="Kussoon共通案内">
-<a href="/">Kussoonトップ</a><a href="/sitemap/">サイトマップ</a><a href="/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a>
+<a href="/games/">学ぶ・遊ぶ</a><a href="/">Kussoonトップ</a><a href="/sitemap/">サイトマップ</a><a href="/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシーポリシー</a><a href="/sources/">データ出典</a><a href="/terms/">利用上の注意</a>
 </nav><small class="site-copyright">© 2026 Kussoon. All rights reserved.</small></main>
 <div class="end-screen" id="endScreen" hidden role="status" aria-live="assertive" aria-label="ゲーム終了。5秒後に結果を表示します"><div class="end-screen-text">おわり</div></div>
 <div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><h2 id="dialogTitle">ワニたたき</h2><div class="result-score" id="resultScore" hidden><div class="result-label">今回の得点</div><span class="result-main" id="resultNumber">0</span><span class="result-unit">点！</span></div><p id="dialogMessage">穴から出てくるワニをタップ！ どれだけ叩けるかな？</p><div class="intro-sound"><span>効果音</span><button id="introSound" type="button" aria-pressed="false">OFF</button></div><button id="play">ゲームスタート</button><button id="closeDialog" type="button" hidden>閉じる</button><p style="font-size:11px;opacity:.75">初期状態は消音です。ONで効果音を試聴できます。</p></section></div>
@@ -586,7 +586,11 @@ function playAngerSound(){
 }
 function wow(){playImpactSound()}
 function hit(l){if(mode!=='playing'||!l.active||l.hit)return;l.hit=true;score+=10;if(score>best){best=score;try{localStorage.setItem('kussoon-wani-tataki-v31-best',String(best))}catch{}}hud();wow();if(navigator.vibrate)navigator.vibrate(22);const word=document.createElement('span');word.className='hitword';word.textContent='ヒット！';l.lane.append(word);l.hitWord=word;setTimeout(()=>{word.remove();if(l.hitWord===word)l.hitWord=null},1000);l.hitAt=t;l.hitFrom=l.visiblePx||0;l.croc.classList.add('hit');l.lane.classList.remove('impact');void l.lane.offsetWidth;l.lane.classList.add('impact');setTimeout(()=>l.lane.classList.remove('impact'),400)}
-lanes.forEach(l=>l.croc.addEventListener('pointerdown',e=>{e.preventDefault();hit(l)}));
+lanes.forEach(lane=>{
+ const {croc}=lane;
+ croc.addEventListener('pointerdown',e=>{if(e.button===0){e.preventDefault();hit(lane)}});
+ croc.addEventListener('click',e=>{if(e.detail===0)hit(lane)});
+});
 $('play').addEventListener('click',start);$('closeDialog').addEventListener('click',()=>{reset()});$('start').addEventListener('click',()=>{if(mode!=='playing'&&mode!=='ending')start()});$('pause').addEventListener('click',pause);$('reset').addEventListener('click',reset);
 function setSound(on){
  muted=!on;

@@ -14,7 +14,7 @@ header{flex-wrap:wrap;row-gap:2px;padding-block:5px}
 .game-back{display:inline-flex;align-items:center;min-height:34px;color:#c7eaff;font-size:13px;font-weight:700;text-underline-offset:3px}
 .game-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:480px){header{padding-inline:8px;column-gap:6px}h1{font-size:clamp(13px,4vw,17px)}.status{flex-basis:100%}}
-</style></head><body><main><header><a class="game-back" href="/games/coaster/">← 遊び方へ</a><h1>🎢 一筆書きコースター <small style="font-size:.65em;white-space:nowrap">v113</small></h1><span class="status" id="status">指で線を描いてください</span></header><section id="stage"><canvas id="canvas" aria-label="横から見たコースを一筆書きするエリア"></canvas><div id="hint" class="hint">横から見たコースを一筆書きしてください（左右カーブは自動）</div><button id="fullExit" hidden aria-label="全画面モードを終了">×</button><button id="fullReplay" hidden>▶ もう一度乗る</button><button id="ridePauseOverlay" hidden>⏸ 一時停止</button></section><nav><button id="reset">新しく描く</button><div id="loopControls"><button id="loopMinus" aria-label="指定ループを1回減らす">−</button><span id="loopCount">ループ 自動</span><button id="loopPlus" aria-label="指定ループを1回増やす">＋</button></div><button id="go" disabled>▶ コースに乗る</button><button id="fullGo" disabled>⛶ 全画面でスタート</button><button id="side" hidden disabled aria-hidden="true" tabindex="-1">↔ 平面図を描く</button><button id="pause" hidden>一時停止</button><button id="fullResume" hidden>⛶ 全画面で再開</button><button id="quit" hidden>ここでやめる</button></nav></main><script>
+</style></head><body><main><header><a class="game-back" href="/games/coaster/">← 遊び方へ</a><h1>🎢 一筆書きコースター <small style="font-size:.65em;white-space:nowrap">v113</small></h1><span class="status" id="status">線を描くかサンプルコースを選んでください</span></header><section id="stage"><canvas id="canvas" aria-label="横から見たコースを一筆書きするエリア"></canvas><div id="hint" class="hint">横から見たコースを一筆書きしてください（左右カーブは自動）</div><button id="fullExit" hidden aria-label="全画面モードを終了">×</button><button id="fullReplay" hidden>▶ もう一度乗る</button><button id="ridePauseOverlay" hidden>⏸ 一時停止</button></section><nav><button id="reset">新しく描く</button><div id="loopControls"><button id="loopMinus" aria-label="指定ループを1回減らす">−</button><span id="loopCount">ループ 自動</span><button id="loopPlus" aria-label="指定ループを1回増やす">＋</button></div><button id="go" disabled>▶ コースに乗る</button><button id="sampleCourse" type="button">サンプルコースを描く</button><button id="fullGo" disabled>⛶ 全画面でスタート</button><button id="side" hidden disabled aria-hidden="true" tabindex="-1">↔ 平面図を描く</button><button id="pause" hidden>一時停止</button><button id="fullResume" hidden>⛶ 全画面で再開</button><button id="quit" hidden>ここでやめる</button></nav></main><script>
 /* Kussoon one-stroke coaster: world-space bridge support clearance v79.
  * Keeps the approved ride geometry, vehicle, rails and physics untouched.
  * Omits a support when another section of the route passes through its
@@ -180,6 +180,18 @@ function end(){
  if(editPlane==="side"){sideDrawing=false;status.textContent="平面図を描きました。ボタンで側面図に戻れます";return;}
  drawing=false;if(mode==="edit")status.textContent=length>=110?"コースが完成しました。左右カーブは自動で追加されます":"もう少し長く描いてください";
 }
+const sampleCourse=document.getElementById("sampleCourse");
+sampleCourse.addEventListener("click",()=>{
+ if(mode!=="edit"||editPlane!=="height")return;
+ const bounds=C.getBoundingClientRect();
+ begin(bounds.left+W*.08,bounds.top+H*.5);
+ for(let i=1;i<=60;i++){
+  const t=i/60;
+  move(bounds.left+W*(.08+.84*t),bounds.top+H*(.5-.2*Math.sin(2*Math.PI*t)));
+ }
+ end();
+ if(!go.disabled)go.focus();
+});
 if(window.PointerEvent){
  C.addEventListener("pointerdown",e=>{
   const p=screenPoint(e.clientX,e.clientY);
@@ -244,6 +256,7 @@ function editor(){
 side.onclick=()=>{
  if(mode!=="edit"||length<110)return;
  editPlane=editPlane==="height"?"side":"height";
+ sampleCourse.hidden=editPlane==="side";
  side.textContent=editPlane==="side"?"↩ 側面図へ戻る":"↔ 平面図を描く";
  status.textContent=editPlane==="side"?"平面図を左から右へ描いてください":"側面図と平面図を組み合わせて走れます";
  hint.hidden=true;editor();
@@ -1794,7 +1807,7 @@ function beginRide(){
  if(raw.length<2)return;
  editPlane="height";
  try{makeTrack();}catch(error){console.error("Course generation failed",error);status.textContent="コースの生成に失敗しました。描き直すか、もう一度スタートしてください";hint.textContent=status.textContent;hint.hidden=false;return;}
- if(!trackCurve||!Number.isFinite(finish)||finish<1||track.some(p=>![p.x,p.y,p.z,p.s].every(Number.isFinite))){status.textContent="走行できるコースを生成できませんでした。もう少し長く描いてください";hint.textContent=status.textContent;hint.hidden=false;return;}ridePos=0;speed=0;brakeEntrySpeed=null;paused=false;countdown=3;startFlash=0;mode="countdown";go.hidden=true;fullGo.hidden=true;side.hidden=true;fullResume.hidden=true;pause.hidden=true;quit.hidden=true;loopControls.hidden=true;hint.hidden=true;status.textContent=loopWarning;render();
+ if(!trackCurve||!Number.isFinite(finish)||finish<1||track.some(p=>![p.x,p.y,p.z,p.s].every(Number.isFinite))){status.textContent="走行できるコースを生成できませんでした。もう少し長く描いてください";hint.textContent=status.textContent;hint.hidden=false;return;}ridePos=0;speed=0;brakeEntrySpeed=null;paused=false;countdown=3;startFlash=0;mode="countdown";sampleCourse.hidden=true;go.hidden=true;fullGo.hidden=true;side.hidden=true;fullResume.hidden=true;pause.hidden=true;quit.hidden=true;loopControls.hidden=true;hint.hidden=true;status.textContent=loopWarning;render();
 }
 go.onclick=beginRide;
 fullGo.onclick=()=>{if(go.disabled)return;enterFullscreen();beginRide();};
@@ -1828,12 +1841,12 @@ fullResume.onclick=()=>{
 quit.onclick=()=>{
  if(mode!=="ride"&&mode!=="countdown")return;
  paused=false;speed=0;countdown=0;startFlash=0;
- mode="edit";go.hidden=false;fullGo.hidden=false;side.hidden=false;go.disabled=raw.length<2||length<110;fullGo.disabled=go.disabled;
+ mode="edit";sampleCourse.hidden=false;go.hidden=false;fullGo.hidden=false;side.hidden=false;go.disabled=raw.length<2||length<110;fullGo.disabled=go.disabled;
  pause.hidden=true;fullResume.hidden=true;quit.hidden=true;loopControls.hidden=false;
  hint.hidden=true;status.textContent="走行を終了しました。もう一度乗るか描き直せます。";if(fullMode)exitFullscreen();
  editor();
 };
-reset.onclick=()=>{reset.textContent="新しく描く";raw=[];track=[];objects=[];loopZones=[];goalConfetti=[];goalCelebrationStarted=false;goalCelebrationTime=0;countdown=0;startFlash=0;speed=0;length=0;drawing=false;mode="edit";go.hidden=false;go.disabled=true;fullReplay.hidden=true;fullGo.hidden=false;fullGo.disabled=true;side.hidden=false;side.disabled=true;sideRaw=[];sideDrawing=false;editPlane="height";side.textContent="↔ 平面図を描く";pause.hidden=true;fullResume.hidden=true;quit.hidden=true;loopControls.hidden=false;manualLoops=0;updateLoopControls();hint.hidden=false;hint.textContent="横から見たコースを一筆書きしてください（左右カーブは自動）";status.textContent="側面図を指で描いてください";editor()};
+reset.onclick=()=>{reset.textContent="新しく描く";raw=[];track=[];objects=[];loopZones=[];goalConfetti=[];goalCelebrationStarted=false;goalCelebrationTime=0;countdown=0;startFlash=0;speed=0;length=0;drawing=false;mode="edit";sampleCourse.hidden=false;go.hidden=false;go.disabled=true;fullReplay.hidden=true;fullGo.hidden=false;fullGo.disabled=true;side.hidden=false;side.disabled=true;sideRaw=[];sideDrawing=false;editPlane="height";sampleCourse.hidden=false;side.textContent="↔ 平面図を描く";pause.hidden=true;fullResume.hidden=true;quit.hidden=true;loopControls.hidden=false;manualLoops=0;updateLoopControls();hint.hidden=false;hint.textContent="横から見たコースを一筆書きしてください（左右カーブは自動）";status.textContent="側面図を指で描いてください";editor()};
 let brakeEntrySpeed=null;
 const brakeStartFraction=.97;
 function brakingDeceleration(){return brakeEntrySpeed**2/(2*(finish-finish*brakeStartFraction));}

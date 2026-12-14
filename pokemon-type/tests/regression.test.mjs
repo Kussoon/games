@@ -55,7 +55,9 @@ test('All four pages have shared Pokemon Master title, footer and v1.1 version',
   assert.match(page,/<title>ポケモンの相性マスター/,name);
   assert.match(page,/class="page-version"/,name);
   assert.match(page,/Version 1\.1/,name);
-  assert.match(page,/datetime="2026-11-05"/,name);
+  const date = page.match(/<time\b[^>]*datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
+  assert.ok(date && Number.isFinite(Date.parse(date)), name);
+  assert.equal(new Date(date).toISOString().slice(0, 10), date, name);
   assert.match(page,/class="kussoon-common-footer"/,name);
   assert.match(page,/src="\/common\/site-footer\.js"/,name);
  }

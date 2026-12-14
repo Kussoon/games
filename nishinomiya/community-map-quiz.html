@@ -42,7 +42,16 @@
     .leaflet-container{font:inherit}
     @media(max-width:520px){body{padding-left:6px;padding-right:6px}.teacher{grid-template-columns:54px 1fr}.teacher img{width:54px;height:54px}.speech{font-size:13px;padding:8px 10px}.questionbar{grid-template-columns:1fr 92px}.stats{min-width:0;font-size:12px;padding:6px}.stats span{font-size:16px}#map{height:54vh;min-height:390px}.feedback{font-size:13px}.intro{font-size:14px}}
   </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true"></script>
+<script>
+window.kussoonUmamiBeforeSend = function (type, payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  for (const key of ['url', 'referrer']) {
+    if (typeof payload[key] === 'string') payload[key] = payload[key].split(/[?#]/)[0];
+  }
+  return payload;
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-domains="kussoon.com,www.kussoon.com" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
 </head>
 <body>
 <main class="page">
