@@ -16,7 +16,16 @@
 @media(max-width:700px){.library-row{align-items:flex-start;flex-direction:column}.library-row>.row{justify-content:flex-start}.tabs button{padding:10px 8px;font-size:.86rem;white-space:nowrap}.vocab-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-exclude-search="true" data-exclude-hash="true"></script>
+<script>
+window.kussoonUmamiBeforeSend = function (type, payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  for (const key of ['url', 'referrer']) {
+    if (typeof payload[key] === 'string') payload[key] = payload[key].split(/[?#]/)[0];
+  }
+  return payload;
+};
+</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8beb23a4-a36f-4aff-b082-bec86e01a2f7" data-exclude-search="true" data-exclude-hash="true" data-before-send="kussoonUmamiBeforeSend"></script>
 </head>
 <body>
 <div class="notice"><div class="wrap"><strong>確認用試作</strong>　語彙の読み・意味を辞書確認しました。全30問は公式範囲・最終正答の確認待ちです。</div></div>
@@ -104,7 +113,7 @@ function renderHome(app){
  fields.querySelectorAll('select').forEach(n=>n.addEventListener('change',settingsChanged));
  if(!state.accepted){
   main.append(el('div',{class:'hint'},'収録問題は教材としての確認が終わっていません。試作の操作と表示を確認する目的で使用してください。'));
-  main.append(button('確認用の30問で試す',()=>{state.accepted=true;settingsChanged();startSession();},'primary full'));
+  main.append(button('確認用問題を選ぶ',()=>{state.accepted=true;settingsChanged();render();},'primary full'));
  }else main.append(button('トレーニングを始める',()=>{settingsChanged();startSession();},'primary full'));
  if(state.session&&state.session.index<state.session.ids.length)main.append(button(`前回の続き（${state.session.index+1}／${state.session.ids.length}）`,()=>changePage('study'),'full',{style:'margin-top:12px'}));
  main.append(el('div',{class:'toast',id:'home-status',role:'status'}));
